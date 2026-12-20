@@ -1,0 +1,6 @@
+{
+  "name": "RABBIT AI",
+  "description": "RABBIT AI — Bengali & English autonomous personal voice assistant with emotion engine, 5-key Gemini vault, Custom API model discovery, 23 rotatable 3D orbs, 22 themes, and Android accessibility control by MAHMUD (@ffrabbit801).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

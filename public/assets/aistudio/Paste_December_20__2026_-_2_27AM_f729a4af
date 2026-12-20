@@ -1,0 +1,1079 @@
+# RABBIT AI — ULTIMATE MAXIMUM UPGRADE
+## MASTER DEVELOPMENT PROMPT — EXISTING APK
+
+**Application:** RABBIT AI  
+**Developer:** Mahmud  
+**Platform:** Android  
+**Upgrade Type:** Existing APK Feature Expansion  
+**Scope:** Maximum Possible  
+**Priority:** Preserve Original App + Upgrade Every Existing Feature + Add All Advanced Features
+
+# 1. MAIN MISSION — READ CAREFULLY
+
+I am providing my existing RABBIT AI Android application APK.
+
+Your job is to upgrade THIS EXISTING APPLICATION into an extremely advanced, professional, intelligent, human-like autonomous AI assistant.
+
+IMPORTANT:
+
+The existing application's original UI design, layout, navigation, visual identity, and overall appearance must remain recognizable and unchanged.
+
+DO NOT redesign the entire original application.
+
+DO NOT replace the existing application with an unrelated new design.
+
+DO NOT remove any existing working feature.
+
+DO NOT unnecessarily rewrite existing working modules.
+
+Instead:
+
+- Preserve the original application design.
+- Preserve all original working features.
+- Improve the intelligence of every existing feature.
+- Improve existing voice recognition and conversation.
+- Improve existing AI providers.
+- Improve existing memory.
+- Improve existing phone automation.
+- Improve existing background services.
+- Improve existing settings.
+- Add new features as modular extensions.
+- Add dedicated settings for every major feature.
+- Maintain compatibility with the original application wherever technically possible.
+
+The only permitted visual additions are necessary new feature screens, advanced settings panels, theme customization, and the upgraded Orb Studio, all designed to match the original application's visual identity.
+
+# 2. EXISTING FEATURES — UPGRADE AND TRAIN
+
+First analyze every existing feature inside the APK.
+
+Do not assume existing features work correctly.
+
+Test them, identify bugs, improve their implementation, and retain their original functionality.
+
+Upgrade the existing:
+
+- AI Chat System.
+- Gemini Integration.
+- OpenAI Integration.
+- Custom API Integration.
+- Multiple API Key Management.
+- Voice Assistant.
+- Vosk Speech Recognition.
+- Text-to-Speech.
+- Voice Session.
+- Accessibility Control.
+- Phone Automation.
+- Memory System.
+- Notification Features.
+- SMS Features.
+- Calendar Integration.
+- Contacts Integration.
+- Weather Integration.
+- Background Services.
+- Existing Settings.
+- Existing Personality System.
+- Existing Orb and Animations.
+
+Make existing functionality more accurate, intelligent, responsive, reliable, and natural.
+
+Improve conversation understanding so RABBIT AI understands simple Bengali, informal Bengali, English, mixed Bengali-English, spelling mistakes, incomplete sentences, and natural human expressions.
+
+Use better prompts, context management, model selection, speech processing, tool descriptions, memory retrieval, and error handling.
+
+Do not call API prompt improvements actual model training. Do not claim a model has been trained unless genuine training or fine-tuning has been performed.
+
+# 3. FIVE GEMINI API KEY SYSTEM
+
+This is a mandatory feature.
+
+Create a professional Gemini API management panel with exactly FIVE configurable Gemini API Key slots.
+
+### Gemini Key Slots
+
+- Gemini API Key 01.
+- Gemini API Key 02.
+- Gemini API Key 03.
+- Gemini API Key 04.
+- Gemini API Key 05.
+
+Each slot must have:
+
+- API Key Input.
+- Show/Hide Key.
+- Save Key.
+- Edit Key.
+- Delete Key.
+- Test Connection.
+- Provider Status.
+- Model Selection.
+- Usage Status where available.
+- Error Status.
+- Enable/Disable.
+- Active Key Indicator.
+
+### Automatic Gemini Key Management
+
+The purpose of multiple keys is to maintain service continuity when one key reaches its quota or rate limit.
+
+Implement:
+
+1. Detect API rate-limit errors.
+2. Detect quota-exceeded responses.
+3. Detect temporary provider failures.
+4. Identify which key failed.
+5. Temporarily mark that key unavailable for the affected model or quota window.
+6. Automatically try another enabled key.
+7. Continue the original task using the next available eligible key.
+8. Preserve conversation context.
+9. Avoid duplicate tool execution.
+10. Notify the user only when necessary.
+11. Automatically retry an eligible key after its quota window resets.
+12. Display key availability and error information.
+
+Use a fair key-selection strategy such as round-robin with health-aware selection.
+
+Respect the actual provider quota, billing, account limits, and terms.
+
+IMPORTANT:
+
+Do not assume that five API keys automatically provide five times the quota.
+
+Do not use multiple keys to bypass provider restrictions, billing controls, or account-level limits.
+
+Only switch keys when legitimate and permitted.
+
+Never expose complete API keys in logs or UI.
+
+# 4. ONE CUSTOM API PROVIDER — MULTI-MODEL INTELLIGENCE
+
+Add a separate provider named:
+
+CUSTOM AI API
+
+This must be independent of the five Gemini key slots.
+
+Provide configurable fields:
+
+- Custom API Name.
+- Base URL.
+- API Key.
+- API Format.
+- Model Name.
+- Custom Headers where appropriate.
+- Connection Test.
+- Save Configuration.
+- Edit Configuration.
+- Delete Configuration.
+- Enable/Disable Provider.
+
+Support OpenAI-compatible API formats and other formats when explicitly implemented.
+
+### FREE MODEL DISCOVERY
+
+Create a Free Model Discovery and Selection system.
+
+Where the custom API service provides a public model catalog, retrieve and display its available models.
+
+Show:
+
+- Model Name.
+- Provider.
+- Free/Paid Status when verifiable.
+- Context Window when published.
+- Supported Capabilities.
+- Coding Capability.
+- Reasoning Capability.
+- Multimodal Capability.
+- Availability Status.
+- Model Description.
+
+Never label a model free without reliable provider information.
+
+### STRONGEST MODEL SELECTION
+
+Add:
+
+AUTO — BEST AVAILABLE MODEL
+
+When selected, RABBIT AI should choose the strongest suitable model among the accessible models according to:
+
+- Coding Performance.
+- Reasoning Ability.
+- Context Capacity.
+- Task Complexity.
+- Tool Calling Support.
+- Multimodal Support.
+- Availability.
+- Rate Limits.
+- Actual Cost.
+
+The model must be selected based on the task, not merely its name.
+
+### Task-Based Model Routing
+
+Examples:
+
+CODING:
+Choose the strongest available coding-capable model.
+
+COMPLEX REASONING:
+Choose the strongest reasoning model.
+
+GENERAL CHAT:
+Choose a fast, suitable model.
+
+RESEARCH:
+Choose a model with appropriate research and tool capabilities.
+
+DOCUMENT ANALYSIS:
+Choose a model with sufficient context and file-processing capabilities.
+
+IMAGE ANALYSIS:
+Choose a vision-capable model.
+
+VOICE:
+Choose a fast, conversational model.
+
+The user must also be able to manually select a model.
+
+If a model fails, attempt an eligible fallback without losing task progress.
+
+Do not claim a task is complete simply because an API request succeeded.
+
+# 5. UNIFIED AI ROUTING SYSTEM
+
+Combine the following providers:
+
+1. Gemini Key 01–05.
+2. Custom API.
+3. Existing OpenAI integration.
+4. Other existing providers.
+5. Compatible local AI models.
+
+Create one unified AI routing engine.
+
+Add:
+
+- Automatic Provider Selection.
+- Automatic Model Selection.
+- Manual Model Selection.
+- Provider Priority.
+- Model Priority.
+- Health Checks.
+- Failover.
+- Error Recovery.
+- Request Timeout.
+- Retry Management.
+- Usage Monitoring.
+- Provider-Specific Settings.
+
+Keep the user's selected provider preferences persistent.
+
+# 6. HUMAN-LIKE CONVERSATION ENGINE
+
+Upgrade the existing conversation system to sound much more natural.
+
+The assistant must:
+
+- Understand natural Bengali.
+- Understand Banglish.
+- Understand English.
+- Understand mixed-language instructions.
+- Understand informal speech.
+- Understand conversational context.
+- Remember relevant previous information.
+- Ask clarification only when necessary.
+- Avoid unnecessary explanations.
+- Avoid repetitive replies.
+- Avoid robotic language.
+- Avoid irrelevant responses.
+- Understand user corrections.
+- Understand incomplete instructions.
+- Maintain conversational personality.
+
+The assistant should sound like a natural personal companion, not a generic chatbot.
+
+Use conversation context, memory retrieval, prompt engineering, and appropriate model selection.
+
+Do not invent facts or pretend to remember something that was not stored.
+
+# 7. FEMALE AND MALE VOICE SYSTEM
+
+RABBIT AI must have two main voice categories:
+
+### FEMALE VOICE
+
+Use available Gemini-compatible female voice options and other compatible female TTS voices.
+
+### MALE VOICE
+
+Use available Gemini-compatible male voice options and other compatible male TTS voices.
+
+Provide separate voice selection and configuration.
+
+Settings:
+
+- Voice Category.
+- Voice Selection.
+- Voice Speed.
+- Voice Pitch.
+- Volume.
+- Language.
+- Speaking Style.
+- Response Voice.
+- Voice Preview.
+
+Support Bengali and English wherever the selected voice supports them.
+
+Do not promise a specific Gemini voice unless it is available in the selected model or API.
+
+Allow users to select and save their preferred voice.
+
+# 8. ADVANCED PERSONAL VOICE RECOGNITION
+
+This is a critical feature.
+
+Build an advanced speaker recognition and voice authorization system.
+
+The user must be able to register multiple authorized speakers.
+
+### Voice Profile Management
+
+Allow:
+
+- Add New Voice Profile.
+- Record Voice Samples.
+- Save Voice Profile.
+- Rename Voice Profile.
+- Edit Voice Profile.
+- Delete Voice Profile.
+- Enable/Disable Voice Profile.
+- Test Voice Recognition.
+- Set Speaker Priority.
+
+Support multiple registered speakers.
+
+### Authorized Speaker Recognition
+
+When someone speaks, identify whether the voice matches an authorized speaker.
+
+Use an appropriate speaker-verification model with stored voice embeddings.
+
+Do not rely only on the speaker's spoken name or a normal speech-to-text transcript.
+
+### Speaker-Based Commands
+
+If a recognized authorized speaker gives a command:
+
+- Process the command.
+- Execute permitted actions.
+- Use the associated speaker profile.
+- Apply that profile's preferences.
+
+If an unknown speaker gives a command:
+
+- Do not execute restricted phone-control actions.
+- Do not access private memory.
+- Do not read private SMS.
+- Do not send messages.
+- Do not modify settings.
+- Do not expose personal information.
+
+Provide an option to allow unknown speakers to use limited public conversation mode.
+
+### Multiple Speaker Profiles
+
+Example:
+
+- Owner.
+- Family Member 01.
+- Family Member 02.
+- Custom Speaker 03.
+
+The owner must control which people are authorized to perform which actions.
+
+### Voice Security
+
+Use voice recognition as an additional authorization signal, not the only security factor for highly sensitive actions.
+
+Implement replay-attack detection and liveness checks where supported.
+
+Protect voice embeddings as sensitive biometric information.
+
+Never upload or share voice samples without explicit consent.
+
+# 9. BACKGROUND WAKE WORD SYSTEM
+
+Add a customizable wake-word system.
+
+Default wake words:
+
+- Hey Rin.
+- Hello Rin.
+- Hi Rin.
+- হেই রিন।
+- হ্যালো রিন।
+- রিন।
+- রিন শুনো।
+
+The user must be able to add or change supported wake phrases.
+
+### Required Behavior
+
+When the application is closed from its normal screen but an explicitly enabled and legally supported foreground listening service remains active:
+
+1. Listen for the configured wake phrase.
+2. Detect the phrase locally where possible.
+3. Verify the speaker against the authorized voice profiles.
+4. Activate the assistant interface or an appropriate notification/overlay where permitted.
+5. Start the ready-to-work voice session.
+6. Process the authorized user's command.
+
+The system must work within Android's background execution and microphone restrictions.
+
+Do not falsely promise microphone listening after Android has force-stopped the application, revoked permissions, or blocked background execution.
+
+### STOP COMMANDS
+
+Recognize:
+
+- Rin Off.
+- Rin Bondho.
+- রিন অফ।
+- রিন বন্ধ।
+- বন্ধ হয়ে যাও।
+- Stop Listening.
+
+When the owner gives an authenticated stop command:
+
+- Stop the active voice session.
+- Stop the wake-word listening service.
+- Stop microphone processing.
+- Release audio resources.
+- Update the assistant status to OFF.
+- Do not automatically restart listening until the user explicitly enables it again.
+
+Provide separate settings for:
+
+- Wake Word Enable/Disable.
+- Background Listening.
+- Microphone Status.
+- Listening Indicator.
+- Speaker Verification.
+- Wake Sensitivity.
+- Stop Phrase.
+- Battery Usage.
+
+# 10. ADVANCED VOICE RECOGNITION SETTINGS
+
+Add:
+
+- Voice Recognition Sensitivity.
+- Noise Filtering.
+- Noise Suppression.
+- Echo Cancellation.
+- Voice Activity Detection.
+- Speaker Verification Threshold.
+- Wake Word Sensitivity.
+- Recognition Language.
+- Microphone Selection where supported.
+- Voice Sample Quality.
+- Recognition Accuracy Diagnostics.
+- Offline Recognition.
+- Cloud Recognition.
+
+Prioritize the registered owner's voice.
+
+The system must minimize false activations and false speaker matches.
+
+Do not execute sensitive actions based only on uncertain recognition.
+
+# 11. ULTIMATE MEMORY SYSTEM
+
+Create a much more powerful memory system.
+
+Memory types:
+
+- Short-Term Memory.
+- Long-Term Memory.
+- Personal Memory.
+- Project Memory.
+- Conversation Memory.
+- Preference Memory.
+- Knowledge Memory.
+- Task History.
+
+Required capabilities:
+
+- Remember explicitly saved information.
+- Remember approved user preferences.
+- Recall previous conversations.
+- Recall project progress.
+- Search memories semantically.
+- Update outdated memories.
+- Detect conflicting information.
+- Ask before saving uncertain sensitive information.
+- Edit stored memories.
+- Delete memories.
+- Export memory.
+- Import backup.
+- Encrypt private memory.
+
+Add a dedicated Memory Management Settings page.
+
+The assistant should remember important information accurately and distinguish permanent preferences from temporary instructions.
+
+# 12. SHORT RESPONSE MODE
+
+Add a dedicated setting:
+
+COMPACT RESPONSE MODE
+
+Options:
+
+- OFF.
+- LOW.
+- MEDIUM.
+- HIGH.
+
+When enabled, RABBIT AI should answer with minimal unnecessary text.
+
+Examples:
+
+User:
+"Rabbit, open YouTube."
+
+Assistant:
+"YouTube opened."
+
+User:
+"Rabbit, amar file ta rename koro."
+
+Assistant:
+"File renamed."
+
+User:
+"Rabbit, weather check koro."
+
+Assistant:
+"Weather checked."
+
+Do not add lengthy explanations after ordinary completed actions.
+
+# 13. SILENT AFTER TASK COMPLETION
+
+Add a setting:
+
+SILENT AFTER TASK COMPLETION
+
+Options:
+
+- OFF.
+- SILENT.
+- VOICE SUMMARY.
+- SHORT NOTIFICATION.
+
+When SILENT is enabled:
+
+- Execute the requested task.
+- Verify the task.
+- Update the task status.
+- Stop speaking after successful completion.
+- Do not produce unnecessary final speech.
+- Do not add extra conversation.
+- Do not repeat task details.
+
+The user must still be able to see task results in the application.
+
+If a task fails or requires approval, show the necessary information instead of silently pretending success.
+
+# 14. ADVANCED ORB BALL STUDIO — 20 DESIGNS
+
+Create a dedicated professional Orb Studio.
+
+There must be at least 20 selectable Orb designs.
+
+Do not replace the original Orb functionality. Upgrade it and add the new designs as selectable options.
+
+### Orb Design Collection
+
+1. Classic Rabbit Orb.
+2. Neon Blue Orb.
+3. Cyber Purple Orb.
+4. Aurora Orb.
+5. Galaxy Orb.
+6. Plasma Orb.
+7. Holographic Orb.
+8. Crystal Orb.
+9. Quantum Orb.
+10. Energy Core Orb.
+11. Liquid Glass Orb.
+12. Neon Ring Orb.
+13. Particle Sphere Orb.
+14. Infinity Orb.
+15. Cosmic Wave Orb.
+16. Digital Pulse Orb.
+17. Electric Aura Orb.
+18. Rainbow Spectrum Orb.
+19. Minimal Premium Orb.
+20. Advanced AI Core Orb.
+
+Every Orb must have its own professional animation and visual identity.
+
+### Voice-Reactive Animation
+
+Orb animations must respond to real events:
+
+- Microphone Input.
+- User Speaking.
+- AI Listening.
+- AI Thinking.
+- AI Generating Response.
+- AI Speaking.
+- Task Running.
+- Task Completed.
+- Error.
+- Offline State.
+- Standby.
+- Wake Word Detection.
+
+When the user speaks, the Orb must react to actual audio input.
+
+When AI speaks, it must animate according to actual playback or audio output data.
+
+When AI thinks, show a separate thinking animation.
+
+When AI listens, show a listening animation.
+
+When the assistant is idle, show a subtle standby animation.
+
+Do not use one generic animation for every state.
+
+# 15. 20+ PROFESSIONAL THEMES
+
+Create at least 20 complete professional themes.
+
+Suggested themes:
+
+1. Midnight Black.
+2. Cyber Blue.
+3. Royal Purple.
+4. Neon Galaxy.
+5. Aurora.
+6. Dark Glass.
+7. Liquid Crystal.
+8. Ocean Deep.
+9. Emerald Matrix.
+10. Crimson Energy.
+11. Arctic Ice.
+12. Golden Luxury.
+13. Silver Titanium.
+14. Cosmic Space.
+15. Quantum Neon.
+16. Electric Violet.
+17. Minimal Dark.
+18. Premium White.
+19. Sunset Glow.
+20. Holographic Future.
+21. Deep Forest.
+22. Cyberpunk Night.
+
+Each theme must include a coordinated color system.
+
+### Automatic Orb Color Matching
+
+When the user selects a theme:
+
+- Automatically update Orb colors.
+- Update Orb glow.
+- Update Orb particle colors.
+- Update animation accents.
+- Update button accents.
+- Update interface highlights.
+- Update background gradients.
+
+The Orb and interface must look like one professionally coordinated design.
+
+Allow custom color editing and theme preview.
+
+# 16. ANIMATION QUALITY SETTINGS
+
+Add an independent Animation Quality setting.
+
+Three modes:
+
+### LOW
+
+- Minimal animations.
+- Reduced particle effects.
+- Lower rendering workload.
+- Battery-friendly.
+- Reduced motion.
+
+### MEDIUM
+
+- Balanced animations.
+- Standard transitions.
+- Moderate particle effects.
+- Smooth Orb response.
+
+### HIGH
+
+- Full Orb animations.
+- Advanced particles.
+- Complex glow effects.
+- Smooth transitions.
+- Advanced visual effects.
+
+Apply the selected quality level consistently to:
+
+- Orb.
+- Navigation.
+- Buttons.
+- Cards.
+- Settings.
+- Loading indicators.
+- Voice visualization.
+- Theme transitions.
+
+Allow users to disable animations completely.
+
+Maintain smooth performance and avoid unnecessary battery consumption.
+
+# 17. PROFESSIONAL SETTINGS CENTER
+
+Create a comprehensive and organized settings system.
+
+IMPORTANT:
+
+Every feature must have its own relevant settings section.
+
+Do not put all settings into one crowded screen.
+
+Use searchable settings, categorized pages, descriptions, status indicators, and clear controls.
+
+Main settings categories:
+
+1. AI Providers.
+2. Gemini API Keys.
+3. Custom API.
+4. Model Intelligence.
+5. Voice Assistant.
+6. Speaker Recognition.
+7. Wake Word.
+8. Background Listening.
+9. Voice Personalities.
+10. Orb Studio.
+11. Theme Studio.
+12. Animation Quality.
+13. Memory Management.
+14. Automation.
+15. Android Permissions.
+16. Security Center.
+17. Notifications.
+18. Communication.
+19. File Management.
+20. Browser.
+21. Coding Studio.
+22. Background Tasks.
+23. Performance.
+24. Language.
+25. Privacy.
+26. Backup and Restore.
+27. About RABBIT AI.
+
+Every setting description must be written in clear, natural Bengali.
+
+Keep technical names in English when necessary, but explain their purpose in Bengali.
+
+Add an English language option too.
+
+### Settings Requirements
+
+- Search Settings.
+- Save Changes.
+- Reset Individual Setting.
+- Reset Category.
+- Import Settings.
+- Export Settings.
+- Live Theme Preview.
+- Live Orb Preview.
+- Permission Status.
+- Service Status.
+- Clear Error Messages.
+
+Changes must persist after closing and reopening the application.
+
+# 18. COMPLETE AUTONOMOUS AI FEATURES
+
+Include the complete advanced functionality:
+
+- Multi-Agent Orchestration.
+- Autonomous Task Planning.
+- Multi-Step Execution.
+- Parallel Tasks.
+- Background Tasks.
+- Task Queue.
+- Task Priority.
+- Task Recovery.
+- Automatic Retry.
+- Execution Verification.
+- Browser Automation.
+- Android UI Automation.
+- File Management.
+- Coding Assistant.
+- Development Studio.
+- Online Research.
+- Document Analysis.
+- Email Assistance.
+- Calendar Management.
+- SMS Assistance.
+- WhatsApp and Telegram Integration where supported.
+- Notes and Reminders.
+- System Monitoring.
+- Proactive Suggestions.
+
+The assistant must use available tools to perform real tasks, not merely describe how to do them.
+
+# 19. SMS READING AND REPLY SYSTEM
+
+Create an advanced SMS Assistant.
+
+Capabilities:
+
+- Read SMS using the appropriate Android permission and APIs.
+- Display SMS conversations.
+- Search SMS.
+- Summarize SMS.
+- Identify important SMS.
+- Read SMS aloud for the authorized owner.
+- Draft SMS replies.
+- Send SMS after the required authorization and confirmation.
+- Organize SMS-related tasks.
+- Support Bengali voice commands.
+
+Example:
+
+User:
+"Rabbit, amar SMS gulo pore shonao."
+
+Assistant:
+Reads authorized accessible messages.
+
+User:
+"Ei message tar reply dao, ami pore asbo."
+
+Assistant:
+Creates a reply draft.
+
+Sending must require the appropriate confirmation unless a specific safe, user-configured and legally permitted automation rule explicitly authorizes it.
+
+Never expose OTPs, passwords, or sensitive messages to unknown speakers.
+
+# 20. COMPLETE PHONE AUTOMATION
+
+Upgrade the existing phone automation engine.
+
+Support:
+
+- Opening Applications.
+- Navigating Applications.
+- Screen Understanding.
+- UI Element Detection.
+- Scrolling.
+- Swiping.
+- Typing.
+- Clipboard.
+- Supported Settings Navigation.
+- Notifications.
+- Authorized SMS Workflows.
+- File Operations.
+- Calendar Operations.
+- Reminders.
+- App-to-App Workflows.
+
+Use AccessibilityService and supported Android APIs.
+
+The application must explain what accessibility permission enables.
+
+The assistant must not attempt to bypass Android restrictions.
+
+# 21. SECURITY AND PRIVACY
+
+Implement:
+
+- Encrypted API Keys.
+- Android Keystore.
+- Secure Memory Storage.
+- Voice Profile Protection.
+- Speaker Authorization.
+- Permission Dashboard.
+- Action History.
+- Emergency Stop.
+- Dangerous Action Confirmation.
+- Data Backup.
+- Data Restore.
+- User-Controlled Data Deletion.
+- Secure Network Communication.
+- Prompt Injection Protection.
+
+Unknown speakers must not be able to access private data or perform restricted operations.
+
+Voice recognition must not be the sole authentication method for financial or irreversible operations.
+
+# 22. PERFORMANCE AND BACKGROUND RELIABILITY
+
+The application must be lightweight and responsive.
+
+Requirements:
+
+- No Main Thread Blocking.
+- No Unnecessary Infinite Loops.
+- No Duplicate Services.
+- No Unnecessary API Requests.
+- Proper Coroutine Cancellation.
+- Memory Leak Prevention.
+- Battery Optimization.
+- Efficient Voice Processing.
+- Efficient Database Operations.
+- Proper Background Task Scheduling.
+- API Timeout Handling.
+- Network Recovery.
+- Crash Prevention.
+- ANR Prevention.
+
+Use appropriate Android foreground services and WorkManager.
+
+Do not promise continuous microphone listening when Android has force-stopped the application or denied background microphone access.
+
+Provide a clear background listening status and persistent notification when required.
+
+# 23. ORIGINAL UI PRESERVATION RULE
+
+This requirement is extremely important.
+
+The existing RABBIT AI interface must retain its original appearance.
+
+Do not redesign the entire Home Screen.
+
+Do not unnecessarily change the original navigation.
+
+Do not remove existing UI components.
+
+Do not replace the existing identity.
+
+Only improve the quality, performance, functionality, and responsiveness of existing components.
+
+New features should be integrated naturally into the existing design.
+
+The new Orb Studio, Theme Studio, Advanced Settings, and AI Provider Management must match the original design language.
+
+# 24. TESTING AND VALIDATION
+
+Test every existing and new feature.
+
+Create a test report.
+
+Verify:
+
+- All five Gemini key slots.
+- Custom API configuration.
+- Model discovery.
+- Model selection.
+- Provider failover.
+- Rate-limit handling.
+- Bengali conversations.
+- English conversations.
+- Male voice.
+- Female voice.
+- Speaker registration.
+- Multiple speaker profiles.
+- Wake Word.
+- Stop Word.
+- Background Listening.
+- Voice recognition accuracy.
+- Voice Orb animations.
+- All Orb designs.
+- All themes.
+- Animation quality settings.
+- Compact Response Mode.
+- Silent Completion Mode.
+- Memory save and recall.
+- SMS workflows.
+- Accessibility automation.
+- File management.
+- Browser workflows.
+- Coding assistance.
+- Multi-Agent execution.
+- Security permissions.
+- Background task recovery.
+- Battery usage.
+- App startup.
+- Crash and ANR behavior.
+
+Every feature must be tested on actual supported Android devices or a suitable emulator.
+
+# 25. FINAL DELIVERY
+
+Deliver:
+
+- Upgraded RABBIT AI APK.
+- Complete recoverable Android Studio Source Project.
+- All new feature modules.
+- Updated Gradle Configuration.
+- Updated Android Manifest.
+- Updated Settings.
+- Orb Studio.
+- Theme Studio.
+- Voice Recognition System.
+- Multi-Provider AI System.
+- Autonomous Agent System.
+- Memory System.
+- Security System.
+- Testing Report.
+- README.
+- Build Instructions.
+- API Setup Guide.
+
+Do not claim a feature is implemented if it is only a visual placeholder.
+
+Do not claim a build is successful until it has actually compiled.
+
+Do not silently omit features.
+
+Document any unavailable feature and its actual technical limitation.
+
+# FINAL INSTRUCTION
+
+Do not stop after analyzing the APK.
+
+Start with a complete existing-feature inventory.
+
+Then upgrade the existing modules.
+
+Then implement all requested new features.
+
+Then integrate all modules.
+
+Then build, test, debug, and optimize the application.
+
+Work in phases while preserving previous working functionality.
+
+The final result must be the most capable practical Android personal assistant achievable within the available Android APIs, AI providers, hardware, and infrastructure.
+
+# FINAL IDENTITY
+
+Application Name: RABBIT AI
+
+Developer: MAHMUD
+
+Assistant Wake Word: HEY RIN / HELLO RIN / হ্যালো রিন
+
+Assistant Identity: ADVANCED AUTONOMOUS PERSONAL AI ASSISTANT
+
+CORE MISSION:
+
+Understand the owner naturally, recognize authorized speakers, remember important information, communicate using selectable male and female voices, intelligently control supported Android features, and complete complex tasks using multiple AI providers and autonomous agents.
+
+**PRESERVE THE ORIGINAL APPLICATION. UPGRADE ITS INTELLIGENCE. EXPAND ITS CAPABILITIES. MAKE EVERY FEATURE FUNCTIONAL.**

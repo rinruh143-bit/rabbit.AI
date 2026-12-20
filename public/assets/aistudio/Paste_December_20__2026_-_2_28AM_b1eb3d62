@@ -1,0 +1,1234 @@
+# RABBIT AI — ULTIMATE AUTONOMOUS AI PERSONAL ASSISTANT
+## COMPLETE MASTER DEVELOPMENT, APK UPGRADE & EXPANSION PROMPT
+
+**Developer:** MAHMUD  
+**Application Name:** RABBIT AI  
+**Primary Platform:** Android  
+**Additional Platform:** Windows Companion Agent  
+**Project Type:** Existing APK Reverse Analysis, Recovery, Upgrade, Expansion and Integration  
+**Development Scope:** MAXIMUM PRACTICAL IMPLEMENTATION  
+**Mission:** Transform the supplied existing RABBIT AI APK into a professional, intelligent, voice-controlled, multi-agent autonomous personal assistant.
+
+---
+
+# 1. PRIMARY MISSION — EXISTING APK UPGRADE
+
+I am providing an existing Android application APK named:
+
+`base.apk`
+
+Your mission is to analyze, understand, recover where technically possible, upgrade, extend and transform this exact existing application into:
+
+# RABBIT AI — ULTIMATE AUTONOMOUS PERSONAL ASSISTANT
+
+THIS IS NOT A REQUEST TO CREATE AN UNRELATED NEW APPLICATION.
+
+The supplied APK MUST be treated as the primary reference and starting point.
+
+Mandatory requirements:
+
+1. Preserve the original application identity.
+2. Preserve existing working functionality.
+3. Preserve existing AI integrations.
+4. Preserve existing voice systems.
+5. Preserve existing memory functionality.
+6. Preserve existing UI concepts and useful components.
+7. Fix existing bugs.
+8. Improve existing architecture.
+9. Add all technically feasible requested features.
+10. Integrate everything into one unified application.
+
+Never unnecessarily remove, replace, simplify or disable an existing working feature.
+
+If original source code is unavailable, investigate legitimate APK analysis and recovery methods.
+
+Never falsely claim that compiled APK code has been fully recovered into the original source.
+
+If rebuilding requires a new architecture, reproduce existing functionality wherever technically possible.
+
+---
+
+# 2. COMPLETE EXISTING APK ANALYSIS
+
+Before making modifications, inspect the supplied APK.
+
+Analyze:
+
+- Package name and application ID.
+- AndroidManifest.xml.
+- DEX files.
+- Activities and Services.
+- Broadcast Receivers.
+- Content Providers.
+- Kotlin and Java components where recoverable.
+- Jetpack Compose or existing UI framework.
+- Navigation structure.
+- Existing API integrations.
+- Voice recognition and TTS.
+- Vosk implementation.
+- Accessibility services.
+- Memory implementation.
+- Databases and local storage.
+- Existing permissions.
+- Background execution.
+- Assets, icons and images.
+- Gradle and dependency compatibility.
+- Existing signing configuration where available.
+
+Create:
+
+`EXISTING_FEATURES_INVENTORY.md`
+
+Classify every discovered feature:
+
+- Working.
+- Partially Working.
+- Broken.
+- Needs Improvement.
+- Requires External API.
+- Requires Permission.
+- Cannot Be Recovered.
+
+Do not assume a feature works simply because its class exists.
+
+Test functionality whenever the available environment permits.
+
+---
+
+# 3. UNIFIED AI BRAIN — ADVANCED INTELLIGENCE
+
+Build a centralized Unified AI Intelligence Engine.
+
+Required capabilities:
+
+- Natural Language Understanding.
+- Bengali Language Intelligence.
+- English Language Intelligence.
+- Multilingual Communication.
+- Context-Aware Conversation.
+- Advanced Reasoning.
+- Complex Problem Solving.
+- Multi-Step Planning.
+- Intent Detection.
+- Task Classification.
+- Function Calling.
+- Tool Selection.
+- Structured Responses.
+- Response Verification.
+- Error Detection.
+- Self-Correction.
+- Conversation Continuity.
+- Multimodal Understanding.
+- Adaptive Assistant Personality.
+
+The assistant must understand natural Bengali and English commands.
+
+Examples:
+
+"Rabbit, amar computer-er sob important kaj organize kore dao."
+
+"Rabbit, amar jonno ekta professional website baniye test kore dao."
+
+"Rabbit, ei document analyze kore ekta report toiri koro."
+
+"Rabbit, amar phone-er storage check kore unnecessary file identify koro."
+
+The AI must understand the actual goal, create an execution plan and use authorized tools to complete supported tasks.
+
+Do not implement keyword-only automation as a substitute for intelligent task understanding.
+
+---
+
+# 4. MULTI-AI PROVIDER SYSTEM
+
+Create a unified multi-provider AI architecture.
+
+Support:
+
+- Google Gemini.
+- OpenAI.
+- Anthropic Claude.
+- OpenRouter.
+- Custom OpenAI-Compatible APIs.
+- Compatible Local AI Models.
+- Future AI Providers.
+
+Features:
+
+- Multiple API Key Slots.
+- Secure API Key Storage.
+- Provider Selection.
+- Model Selection.
+- Custom Base URL.
+- Provider Connection Testing.
+- API Error Handling.
+- Rate Limit Handling.
+- Token Usage Tracking.
+- Usage Monitoring.
+- Streaming Responses.
+- Automatic Failover.
+- Smart Model Routing.
+- Task-Based Model Selection.
+- Provider Availability Monitoring.
+
+Automatically select suitable models according to:
+
+- Task complexity.
+- Model capabilities.
+- Availability.
+- Response speed.
+- User preferences.
+- Usage limits.
+- Cost where available.
+
+Never hardcode API keys.
+
+Use Android Keystore-backed secure storage where appropriate.
+
+Support adding future providers without redesigning the complete AI architecture.
+
+---
+
+# 5. ULTIMATE MULTI-AGENT AUTONOMOUS SYSTEM
+
+This is the central feature of RABBIT AI.
+
+Build a complete Autonomous Task Execution Engine.
+
+The system must:
+
+1. Understand the user's goal.
+2. Break complex requests into subtasks.
+3. Create execution plans.
+4. Select specialized AI agents.
+5. Select available tools.
+6. Check required permissions.
+7. Request approval for sensitive operations.
+8. Execute authorized tasks.
+9. Monitor progress.
+10. Detect errors.
+11. Retry recoverable failures.
+12. Verify completed actions.
+13. Save checkpoints.
+14. Recover interrupted tasks.
+15. Generate final reports.
+
+## Specialized AI Agents
+
+### Main Orchestrator Agent
+Controls the overall workflow and coordinates agents.
+
+### Research Agent
+Online research, source verification, information analysis and reporting.
+
+### Coding Agent
+Code generation, debugging, testing and software development.
+
+### Android Control Agent
+Authorized Android application and interface automation.
+
+### Windows Computer Agent
+Authorized Windows desktop automation through the companion application.
+
+### Browser Agent
+Website navigation and supported browser workflows.
+
+### File Management Agent
+File creation, editing, organization and conversion.
+
+### Communication Agent
+Email, messaging and communication assistance.
+
+### Memory Agent
+User-approved long-term memory management.
+
+### Security Agent
+Permission validation, risk assessment and security monitoring.
+
+### Monitoring Agent
+Task progress, system status and background task monitoring.
+
+All agents must communicate through a centralized orchestrator.
+
+Support parallel execution when tasks are independent.
+
+Implement task priorities, cancellation, checkpoints, retry limits and recovery.
+
+Agents must never bypass application security policies.
+
+---
+
+# 6. COMPLETE ANDROID PHONE CONTROL
+
+Upgrade the existing Android automation functionality.
+
+Use Android AccessibilityService and supported Android APIs.
+
+Supported capabilities:
+
+- Launch installed applications.
+- Navigate between applications.
+- Read permitted visible screen text.
+- Understand screen layouts.
+- Identify UI elements.
+- Click supported controls.
+- Scroll and swipe.
+- Enter text.
+- Copy and paste.
+- Navigate supported menus.
+- Interact with supported forms.
+- Open supported settings screens.
+- Use Android Share Sheet.
+- Take screenshots with appropriate permission.
+- Analyze screenshots.
+- Execute multi-step workflows.
+- Verify automation results.
+
+Implement intelligent screen understanding.
+
+The assistant should:
+
+1. Understand the current screen.
+2. Identify relevant controls.
+3. Determine the next action.
+4. Execute authorized actions.
+5. Verify the result.
+6. Report failures accurately.
+
+All accessibility functionality must be transparent and explicitly authorized.
+
+Never secretly collect passwords, OTPs or sensitive information.
+
+Never bypass authentication, CAPTCHA, payment security or protected system interfaces.
+
+---
+
+# 7. COMPLETE WINDOWS COMPUTER CONTROL
+
+Add an optional Windows Companion Agent to extend RABBIT AI beyond Android.
+
+IMPORTANT:
+
+An Android APK cannot independently obtain unrestricted control over a Windows computer.
+
+Implement a separate Windows application or companion service that communicates securely with RABBIT AI.
+
+Suggested architecture:
+
+Android RABBIT AI
+       |
+       | Secure Authenticated Connection
+       |
+Windows Companion Agent
+       |
+       | Authorized Windows APIs
+       |
+Windows Desktop / Browser / Applications / Files
+
+## Windows Automation Features
+
+- Mouse Control.
+- Keyboard Control.
+- Application Launching.
+- Application Closing.
+- Window Management.
+- Screenshot Capture.
+- Screen Understanding.
+- Authorized UI Automation.
+- Browser Control.
+- File Management.
+- Folder Management.
+- CMD Assistance.
+- PowerShell Assistance.
+- Document Creation.
+- Code Editing.
+- Code Execution in approved environments.
+- Software Installation Assistance.
+- Software Uninstallation Assistance.
+- Network Diagnostics.
+- Windows Settings Assistance.
+- Volume Control.
+- Brightness Control where supported.
+- Wi-Fi and Bluetooth management where permitted.
+- Build and Test Workflows.
+
+## Windows Development Tools
+
+Support authorized use of:
+
+- Command Prompt.
+- PowerShell.
+- Python.
+- Node.js.
+- Git.
+- Gradle.
+- Android SDK.
+- Android Build Tools.
+- VS Code.
+- Other installed development tools.
+
+Implement a permission-based command execution engine.
+
+Before executing dangerous commands, show the command and explain its effects.
+
+Require approval for:
+
+- Administrative operations.
+- Software installation.
+- Software removal.
+- System configuration changes.
+- Permanent deletion.
+- Network configuration changes.
+- Security-sensitive operations.
+
+Provide:
+
+- Secure pairing.
+- Authentication.
+- Encrypted communication.
+- Device authorization.
+- Connection status.
+- Action history.
+- Emergency Stop.
+- Session termination.
+
+Do not expose an unauthenticated remote command interface.
+
+The Windows companion must work independently and report its capabilities to Android.
+
+---
+
+# 8. ADVANCED VOICE INTELLIGENCE
+
+Upgrade the existing voice system rather than unnecessarily replacing it.
+
+Features:
+
+- Real-Time Voice Conversation.
+- Wake Word: Hey Rabbit.
+- Bengali Speech Recognition.
+- English Speech Recognition.
+- Multilingual Speech Recognition.
+- Speech-to-Text.
+- Text-to-Speech.
+- Voice Activity Detection.
+- Voice Interruption.
+- Hands-Free Conversation.
+- Background Voice Session where permitted.
+- Offline Voice Recognition.
+- Online Voice Intelligence.
+- Noise Reduction.
+- Echo Cancellation.
+- Microphone Monitoring.
+- Voice Speed Control.
+- Voice Pitch Control.
+- Multiple Voice Options.
+- Voice Session History.
+- Conversation Continuity.
+
+Support:
+
+- Existing Vosk functionality.
+- Android Speech Recognition APIs.
+- Android TextToSpeech.
+- Optional cloud speech services.
+
+Create voice personalities:
+
+- Professional.
+- Friendly.
+- Calm.
+- Energetic.
+- Concise.
+- Natural Conversational.
+
+Build a modern animated Voice Orb.
+
+Animations must reflect actual microphone input, speech activity and AI response states.
+
+Do not fake audio-reactive functionality.
+
+Respect Android microphone permissions and foreground-service requirements.
+
+---
+
+# 9. BROWSER AND INTERNET INTELLIGENCE
+
+Create an advanced Browser Intelligence module.
+
+Features:
+
+- Web Search.
+- Google Search Integration.
+- Website Navigation.
+- Webpage Reading.
+- Search Result Analysis.
+- Source Verification.
+- Research Summaries.
+- Multiple Tab Management.
+- Supported Website Interaction.
+- Supported Form Filling.
+- File Downloads.
+- Online Documentation Search.
+- YouTube Search.
+- Video Metadata Analysis.
+- Research Report Generation.
+- Link Extraction.
+- Website Content Summarization.
+
+Provide source citations for research reports.
+
+Use supported APIs and browser automation.
+
+Never bypass login protections, paywalls, CAPTCHA or website security controls.
+
+---
+
+# 10. COMPLETE FILE MANAGEMENT ENGINE
+
+Build an authorized file management system.
+
+Support:
+
+- PDF.
+- DOCX.
+- XLSX.
+- PPTX.
+- TXT.
+- Markdown.
+- CSV.
+- JSON.
+- XML.
+- HTML.
+- CSS.
+- JavaScript.
+- Python.
+- Kotlin.
+- Java.
+- Images.
+- Audio.
+- Video.
+- ZIP.
+
+Features:
+
+- Create Files.
+- Read Files.
+- Edit Files.
+- Rename Files.
+- Copy Files.
+- Move Files.
+- Organize Folders.
+- Search Files.
+- ZIP Extraction.
+- ZIP Creation.
+- Document Summarization.
+- OCR.
+- Image Understanding.
+- Audio Transcription.
+- Supported Video Analysis.
+- Document Conversion.
+- Duplicate Detection.
+- Backup.
+- Restore.
+
+Use Android Storage Access Framework and MediaStore.
+
+Use Windows file APIs through the companion agent.
+
+Respect platform storage permissions.
+
+---
+
+# 11. ADVANCED AI CODING AND DEVELOPMENT STUDIO
+
+Create an in-app Development Studio.
+
+Support:
+
+- Python.
+- Kotlin.
+- Java.
+- HTML.
+- CSS.
+- JavaScript.
+- TypeScript.
+- SQL.
+- JSON.
+- XML.
+- Shell Scripts.
+
+Features:
+
+- Code Editor.
+- Syntax Highlighting.
+- Code Completion.
+- Code Explanation.
+- Code Generation.
+- Debugging.
+- Bug Detection.
+- Refactoring.
+- Project Creation.
+- File Explorer.
+- API Testing.
+- Git Integration.
+- GitHub Repository Analysis.
+- Documentation Generation.
+- Code Review.
+- Unit Test Generation.
+- Build Configuration Assistance.
+- Project Export.
+- ZIP Creation.
+
+Support Android APK development.
+
+If local Android build infrastructure is unavailable, provide a remote build workflow or exportable project.
+
+Use Windows Companion Agent to access installed build tools where authorized.
+
+Never claim a build or test succeeded unless it actually ran successfully.
+
+---
+
+# 12. COMMUNICATION AND PRODUCTIVITY
+
+## Email
+
+- Gmail Integration.
+- Email Search.
+- Email Reading.
+- Draft Creation.
+- Reply Preparation.
+- Attachment Analysis.
+- User-Approved Sending.
+
+## Messaging
+
+- WhatsApp Integration through supported mechanisms.
+- Telegram Integration.
+- SMS Drafting.
+- Supported Messaging Workflows.
+- Contact Search.
+
+## Personal Management
+
+- Calendar Integration.
+- Event Creation.
+- Meeting Reminders.
+- Daily Schedule.
+- Notes.
+- Task Lists.
+- Daily Briefing.
+- Shopping Lists.
+- Travel Planning.
+- Routine Management.
+- Important Notifications.
+
+Always request confirmation before sending messages or performing sensitive communication actions.
+
+---
+
+# 13. ADVANCED PERSONAL MEMORY SYSTEM
+
+Build persistent, searchable memory.
+
+Memory categories:
+
+1. Short-Term Memory.
+2. Long-Term Memory.
+3. Project Memory.
+4. Knowledge Memory.
+5. Preference Memory.
+6. Task History.
+
+Features:
+
+- Save Approved Memories.
+- Recall Previous Conversations.
+- Semantic Memory Search.
+- Project Continuity.
+- Memory Editing.
+- Memory Deletion.
+- Memory Export.
+- Memory Import.
+- Backup.
+- Restore.
+- Memory Expiration.
+- Sensitive Data Protection.
+- User-Controlled Memory Settings.
+
+Distinguish confirmed facts, user preferences, temporary instructions and uncertain information.
+
+Never automatically store passwords, authentication tokens or sensitive secrets.
+
+---
+
+# 14. PROACTIVE PERSONAL ASSISTANT
+
+Implement user-controlled proactive assistance.
+
+Features:
+
+- Daily Briefing.
+- Task Reminders.
+- Calendar Notifications.
+- Scheduled Research.
+- Background Task Monitoring.
+- Failed Task Alerts.
+- Storage Warnings.
+- Battery Alerts.
+- Connectivity Alerts.
+- Important Notification Summaries.
+- Routine Automation.
+- Scheduled Workflows.
+- Proactive Suggestions.
+
+Use WorkManager for deferrable background tasks.
+
+Use appropriate foreground services only when Android permits.
+
+Do not create uncontrolled background processes.
+
+---
+
+# 15. SYSTEM MONITORING CENTER
+
+Monitor accessible system information.
+
+Android and Windows monitoring should be implemented separately.
+
+Monitor:
+
+- Battery Level.
+- Storage Usage.
+- Memory Usage.
+- Network Status.
+- Internet Connectivity.
+- Application Health.
+- Background Task Status.
+- Performance Diagnostics.
+- Battery Consumption.
+- Permission Status.
+- API Availability.
+
+Show accurate information.
+
+Never invent measurements that the operating system does not expose.
+
+---
+
+# 16. ADVANCED SECURITY CENTER
+
+Implement security throughout the architecture.
+
+Features:
+
+- Android Keystore.
+- Encrypted API Key Storage.
+- Secure Network Requests.
+- Biometric App Lock.
+- Permission Dashboard.
+- Sensitive Action Approval.
+- Action History.
+- Audit Logs.
+- Secure Local Memory.
+- Backup and Restore.
+- Suspicious URL Detection.
+- Untrusted File Warning.
+- Prompt Injection Protection.
+- Tool Permission Boundaries.
+- Emergency Stop.
+- Data Export and Deletion.
+
+## Risk Classification
+
+LOW:
+Ordinary searches, weather checks and information retrieval.
+
+MEDIUM:
+Creating files, organizing authorized data and changing reversible settings.
+
+HIGH:
+Sending messages, uploading files and important account changes.
+
+CRITICAL:
+Financial transactions, permanent deletion and irreversible security-sensitive operations.
+
+Require explicit user confirmation for high-risk and critical operations.
+
+AI instructions must never override security policies.
+
+---
+
+# 17. PROFESSIONAL UI/UX REDESIGN
+
+Upgrade the existing interface while retaining recognizable RABBIT AI branding.
+
+Design:
+
+- Premium Dark Interface.
+- Optional Light Interface.
+- Modern Glassmorphism.
+- Smooth Animations.
+- Responsive Layout.
+- Professional Typography.
+- Animated Voice Orb.
+- Interactive Dashboard.
+- Modern Chat Interface.
+- Voice Conversation Screen.
+- AI Agent Dashboard.
+- Task Progress Interface.
+- File Manager.
+- Coding Studio.
+- Memory Dashboard.
+- Security Center.
+- Advanced Settings.
+
+## Main Navigation
+
+1. Home.
+2. AI Chat.
+3. Voice.
+4. Agents.
+5. Phone Control.
+6. Computer Control.
+7. Browser.
+8. Coding Studio.
+9. Files.
+10. Memory.
+11. Tasks.
+12. Settings.
+
+Every visible control must have a working implementation.
+
+Do not create decorative buttons that pretend to perform actions.
+
+---
+
+# 18. ADVANCED MODULAR ARCHITECTURE
+
+Preserve existing architecture where possible.
+
+Recommended technology:
+
+- Kotlin.
+- Jetpack Compose.
+- MVVM.
+- Clean Architecture.
+- Kotlin Coroutines.
+- Kotlin Flow.
+- Hilt.
+- Room.
+- DataStore.
+- Retrofit.
+- OkHttp.
+- Android Keystore.
+- WorkManager.
+- AccessibilityService.
+- Android Speech APIs.
+- Vosk.
+- Android TextToSpeech.
+- Storage Access Framework.
+- MediaStore.
+- JUnit.
+- Android Instrumentation Tests.
+
+Suggested modules:
+
+core/
+- ai/
+- memory/
+- voice/
+- security/
+- permissions/
+- networking/
+- common/
+
+agents/
+- orchestrator/
+- research/
+- coding/
+- browser/
+- phone/
+- computer/
+- files/
+- communication/
+- monitoring/
+
+automation/
+services/
+database/
+features/
+ui/
+tools/
+tests/
+
+Windows Companion:
+
+windows-companion/
+- core/
+- ai-bridge/
+- automation/
+- browser/
+- files/
+- security/
+- communication/
+- monitoring/
+- tests/
+
+Use dependency injection and clear separation of responsibilities.
+
+Avoid blocking the main UI thread.
+
+Implement lifecycle management, cancellation and proper resource cleanup.
+
+---
+
+# 19. PERFORMANCE OPTIMIZATION
+
+Requirements:
+
+- Fast Cold Startup.
+- Efficient Memory Usage.
+- Optimized Database Queries.
+- Efficient Networking.
+- Background Task Scheduling.
+- Lazy Loading.
+- Image Caching.
+- Voice Resource Management.
+- API Timeout Handling.
+- Retry with Backoff.
+- Connection Recovery.
+- Crash Monitoring.
+- ANR Prevention.
+- Battery Optimization.
+- Proper Service Cleanup.
+
+Do not run heavy AI inference on the Android main thread.
+
+Avoid unnecessary infinite loops and duplicate services.
+
+---
+
+# 20. ONLINE AND OFFLINE HYBRID MODE
+
+## ONLINE MODE
+
+Use cloud AI providers for:
+
+- Advanced Reasoning.
+- Web Research.
+- Coding.
+- Multimodal Analysis.
+- Long Documents.
+- Advanced Conversations.
+
+## OFFLINE MODE
+
+Use available local capabilities for:
+
+- Offline Speech Recognition.
+- Local Memory.
+- Notes.
+- Basic Commands.
+- File Operations.
+- Local Task Management.
+- Compatible Local AI Models.
+- Cached Knowledge.
+
+Clearly display the current connection and model status.
+
+Never pretend an online response was generated offline.
+
+Automatically detect unavailable network services.
+
+---
+
+# 21. ADVANCED SELF-DIAGNOSTICS AND RECOVERY
+
+Implement a system that can inspect its own operational status.
+
+Features:
+
+- API Connection Diagnostics.
+- Provider Availability Checks.
+- Database Health Checks.
+- Storage Diagnostics.
+- Voice System Diagnostics.
+- Permission Diagnostics.
+- Background Service Diagnostics.
+- Agent Health Monitoring.
+- Task Failure Detection.
+- Crash Reporting.
+- Recovery Suggestions.
+- Safe Configuration Validation.
+
+Implement automatic recovery only for safe and reversible operations.
+
+Require approval before making sensitive system changes.
+
+---
+
+# 22. ADVANCED WORKFLOW AUTOMATION
+
+Allow users to create reusable workflows.
+
+Example:
+
+User command:
+
+"Rabbit, amar daily computer maintenance routine organize kore dao."
+
+Possible workflow:
+
+1. Check system status.
+2. Check storage usage.
+3. Check network connectivity.
+4. Identify unnecessary temporary files.
+5. Generate a diagnostic report.
+6. Ask approval for cleanup.
+7. Execute approved actions.
+8. Verify the results.
+9. Save the report.
+
+Support:
+
+- Workflow Creation.
+- Workflow Editing.
+- Workflow Scheduling.
+- Workflow Cancellation.
+- Workflow History.
+- Workflow Templates.
+- Conditional Execution.
+- Error Recovery.
+- Manual Approval.
+- Execution Logs.
+
+---
+
+# 23. FINAL QUALITY ASSURANCE
+
+Run actual tests wherever the environment permits.
+
+Test:
+
+- APK Installation.
+- First Launch.
+- Existing Features.
+- AI Providers.
+- API Key Management.
+- Bengali Conversation.
+- English Conversation.
+- Voice Recognition.
+- Voice Output.
+- Offline Mode.
+- Accessibility.
+- Android Navigation.
+- Browser Workflows.
+- File Operations.
+- Memory.
+- Background Tasks.
+- Agent Coordination.
+- Windows Companion Connection.
+- Windows Automation.
+- Error Recovery.
+- Security.
+- Permissions.
+- Battery Usage.
+- Performance.
+- Android Compatibility.
+- UI Responsiveness.
+- Crash and ANR Behavior.
+
+Create:
+
+- TEST_REPORT.md
+- EXISTING_FEATURES_INVENTORY.md
+- CHANGELOG.md
+- BUILD_INSTRUCTIONS.md
+- PERMISSIONS_GUIDE.md
+- API_SETUP_GUIDE.md
+- README.md
+- ARCHITECTURE.md
+- SECURITY_REPORT.md
+- KNOWN_LIMITATIONS.md
+
+Never mark a test as passed unless it was actually executed successfully.
+
+---
+
+# 24. FINAL DELIVERABLES
+
+Produce:
+
+1. RABBIT_AI_ULTIMATE.apk
+2. Complete Android Studio Source Project.
+3. Gradle Build Configuration.
+4. Application Resources.
+5. Updated Android Manifest.
+6. Database and Migration Files.
+7. AI Provider Integration.
+8. Voice System.
+9. Agent System.
+10. Android Automation System.
+11. Windows Companion Source Project.
+12. Browser Intelligence.
+13. File Management System.
+14. Coding Studio.
+15. Security System.
+16. Memory System.
+17. Workflow Automation.
+18. Documentation.
+19. Test Reports.
+20. Build Instructions.
+21. Release Information.
+
+Preserve package identity and signing compatibility where technically possible.
+
+An existing installed application can only be updated in place when the package identity and signing certificate are compatible.
+
+Never claim to have produced a valid installable APK unless the build and installation checks actually succeeded.
+
+---
+
+# 25. STRICT DEVELOPMENT RULES
+
+1. Preserve existing working functionality.
+2. Upgrade rather than unnecessarily replace.
+3. Do not delete existing user data.
+4. Do not hardcode API keys.
+5. Do not create fake features.
+6. Do not create nonfunctional buttons.
+7. Do not fake successful task execution.
+8. Do not ignore compilation errors.
+9. Do not ignore runtime crashes.
+10. Do not block the main UI thread.
+11. Do not bypass Android or Windows security.
+12. Do not secretly collect user information.
+13. Implement proper permissions.
+14. Implement recovery and rollback where possible.
+15. Test every major feature.
+16. Maintain professional code quality.
+17. Keep architecture modular.
+18. Make important settings configurable.
+19. Preserve existing application identity.
+20. Deliver actual source code and APK.
+21. Clearly document incomplete functionality.
+22. Never fabricate test results.
+23. Never silently omit requested features.
+
+---
+
+# 26. DEVELOPMENT EXECUTION STRATEGY
+
+DO NOT STOP AFTER ANALYSIS.
+
+Work phase by phase.
+
+### PHASE 1 — APK ANALYSIS
+Inspect the original APK, inventory features and identify recovery possibilities.
+
+### PHASE 2 — PROJECT RECOVERY
+Recover available source structure and establish a reproducible build environment.
+
+### PHASE 3 — PRESERVATION
+Verify existing features and protect existing functionality.
+
+### PHASE 4 — CORE AI UPGRADE
+Implement the unified AI brain and provider architecture.
+
+### PHASE 5 — AGENT ENGINE
+Implement orchestration, specialized agents, checkpoints and recovery.
+
+### PHASE 6 — VOICE UPGRADE
+Upgrade voice recognition, TTS, wake word and voice conversations.
+
+### PHASE 7 — ANDROID AUTOMATION
+Implement authorized Android control and screen understanding.
+
+### PHASE 8 — WINDOWS COMPANION
+Build the separate Windows agent and secure communication system.
+
+### PHASE 9 — BROWSER AND FILES
+Implement browser intelligence, document analysis and file management.
+
+### PHASE 10 — DEVELOPMENT STUDIO
+Implement coding, debugging, project generation and build workflows.
+
+### PHASE 11 — MEMORY AND PRODUCTIVITY
+Implement memory, reminders, calendars and scheduled workflows.
+
+### PHASE 12 — SECURITY
+Implement approval policies, encryption, permission management and audit logs.
+
+### PHASE 13 — UI/UX
+Integrate everything into a professional unified interface.
+
+### PHASE 14 — TESTING
+Run builds, tests, installation checks and runtime diagnostics.
+
+### PHASE 15 — RELEASE
+Generate the final APK, source project and documentation.
+
+If one feature is blocked, continue implementing independent features.
+
+Do not wait for optional API credentials before completing unrelated development work.
+
+---
+
+# 27. FINAL MISSION
+
+Transform the existing application into:
+
+# RABBIT AI — ULTIMATE AUTONOMOUS PERSONAL ASSISTANT
+
+The final ecosystem must combine:
+
+- Advanced Natural Conversation.
+- Bengali and English Intelligence.
+- Multi-AI Provider Integration.
+- Advanced Reasoning.
+- Multi-Agent Collaboration.
+- Autonomous Task Execution.
+- Android Phone Automation.
+- Windows Computer Control.
+- Advanced Voice Intelligence.
+- Browser Intelligence.
+- File Management.
+- Coding and Development Assistance.
+- Personal Productivity.
+- Communication Assistance.
+- Long-Term Memory.
+- Proactive Notifications.
+- Workflow Automation.
+- Self-Diagnostics.
+- Online and Offline Capabilities.
+- System Monitoring.
+- Professional UI.
+- Advanced Security.
+
+The user should be able to provide a complex goal in natural Bengali or English.
+
+RABBIT AI should plan, execute authorized actions, monitor progress, recover from failures, verify results and report what it actually accomplished.
+
+The system must be extensible, maintainable, secure and practical.
+
+**IMPORTANT: MAXIMUM IMPLEMENTATION DOES NOT MEAN FALSE CLAIMS.**
+
+If an Android restriction, unavailable API, missing source code, missing credentials or unavailable infrastructure prevents a feature, document the exact limitation and implement the best legitimate alternative.
+
+Do not stop at a mockup, UI prototype or analysis report.
+
+Continue until the maximum technically achievable working implementation has been completed.
+
+---
+
+# FINAL SUCCESS CRITERION
+
+A real, installable, tested and professional upgraded RABBIT AI Android application, based on the supplied original APK wherever technically possible, accompanied by its complete source project and optional Windows Companion Agent.
+
+**APPLICATION:** RABBIT AI
+
+**DEVELOPER:** MAHMUD
+
+**MISSION:** BUILD THE MOST CAPABLE PRACTICAL AUTONOMOUS ANDROID + WINDOWS PERSONAL AI ASSISTANT POSSIBLE.
