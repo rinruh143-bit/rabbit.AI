@@ -37,12 +37,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.shilex.android.Branding
 import app.shilex.android.assistant.AssistantViewModel
 import app.shilex.android.assistant.Emotion
 import app.shilex.android.assistant.Phase
 
-private enum class Step { Welcome, Key, LocalCloud, Mic, Control, Done }
+private enum class Step { Welcome, Performance, Key, LocalCloud, Mic, Control, Done }
 
 /**
  * First-run setup for RIN AI (RUN RIN): welcome, optional AI key, privacy architecture,
@@ -68,6 +69,21 @@ fun Onboarding(assistant: AssistantViewModel, hasKey: Boolean, onFinished: () ->
                                 RinCharacter(Phase.Listening, Emotion.FRIENDLY, Modifier.size(180.dp))
                             }
                             Primary("Get started", next)
+                        }
+                        Step.Performance -> {
+                            val selectedProfile by assistant.devicePerformanceProfile.collectAsStateWithLifecycle()
+                            Page(
+                                "Device Performance Profile",
+                                "আপনার ফোনের গতি ও ব্যাটারি অনুযায়ী সেরা পারফরম্যান্স বেছে নিন। পরে Settings থেকে বদলাতে পারবেন।",
+                            ) {
+                                DevicePerformanceSelector(
+                                    selected = selectedProfile,
+                                    report = assistant.hardwareReport,
+                                    onSelect = { assistant.setDevicePerformanceProfile(it) },
+                                )
+                                Spacer(Modifier.height(20.dp))
+                                Primary("Continue", next)
+                            }
                         }
                         Step.Key -> Page(
                             "Connect AI Provider (Optional)",

@@ -16,7 +16,9 @@ object WakePhrase {
     private val WAKE_PREFIXES = listOf(
         "hey rabbit", "hi rabbit", "hello rabbit", "ok rabbit", "okay rabbit", "rabbit",
         "hey rin", "ok rin", "okay rin", "hi rin", "hello rin", "hey reen", "ok reen", "rin",
-        "হেই রিন", "হ্যালো রিন", "রিন শুনো", "রিন", "হেই র‍্যাবিট", "র‍্যাবিট",
+        "হেই রিন", "হ্যালো রিন", "রিন শুনো", "রিন",
+        "হেই র‍্যাবিট", "হ্যালো র‍্যাবিট", "র‍্যাবিট শুনো", "র‍্যাবিট",
+        "হেই র‌্যাবিট", "হ্যালো র‌্যাবিট", "র‌্যাবিট শুনো", "র‌্যাবিট",
     )
     private val STOP_PHRASES = listOf(
         "rin stop",
@@ -26,13 +28,22 @@ object WakePhrase {
         "rin turn off",
         "turn off rin",
         "rabbit stop",
+        "stop rabbit",
         "rabbit off",
+        "rabbit bondho",
         "rabbit turn off",
+        "turn off rabbit",
         "stop listening",
         "rin sleep",
+        "rabbit sleep",
         "রিন থামো",
         "রিন বন্ধ",
         "রিন অফ",
+        "র‍্যাবিট থামো",
+        "র‍্যাবিট বন্ধ",
+        "র‍্যাবিট অফ",
+        "র‌্যাবিট বন্ধ",
+        "র‌্যাবিট অফ",
         "বন্ধ হয়ে যাও",
         "বন্ধ হয়ে যাও",
     )

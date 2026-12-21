@@ -1,7 +1,18 @@
 package app.shilex.android.ui
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +20,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -16,24 +28,36 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import app.shilex.android.data.ButtonAnimStyle
+import app.shilex.android.data.UiStylePreset
 import app.shilex.android.task.BackgroundEngineStatus
 
-/** Glassmorphic container used across RIN AI cards and Settings sections. */
+/** State feedback variants supported by [AnimatedRabbitButton]. */
+enum class RabbitButtonState { Normal, Loading, Success, Error }
+
+/** Glassmorphic container reflecting the active [UiStylePreset] borders, corners, elevation, and sheen. */
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
@@ -41,22 +65,158 @@ fun GlassCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val glass = RinGlass
-    val shape = MaterialTheme.shapes.medium
+    val style = glass.uiStyle
+    val shape = RoundedCornerShape(style.cardCornerDp.dp)
     val fill = if (elevated) glass.glassFillElevated else glass.glassFill
+    val borderBrush = if (style == UiStylePreset.HOLOGRAPHIC || style == UiStylePreset.DYNAMIC_AURORA || style == UiStylePreset.NEON_DARK) {
+        Brush.linearGradient(listOf(glass.accent.copy(alpha = 0.72f), glass.secondaryAccent.copy(alpha = 0.62f), glass.glassBorder))
+    } else {
+        SolidColor(glass.glassBorder)
+    }
+    val elev = if (elevated && glass.glassEnabled) style.elevationDp.dp else 0.dp
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .then(
+                if (elev > 0.dp) Modifier.shadow(elev, shape, ambientColor = glass.accent.copy(alpha = style.glowAlpha), spotColor = glass.accent.copy(alpha = style.glowAlpha)) else Modifier,
+            )
             .clip(shape)
             .background(
-                brush = Brush.linearGradient(
-                    listOf(fill, fill.copy(alpha = (fill.alpha * 0.88f).coerceIn(0f, 1f))),
+                brush = Brush.verticalGradient(
+                    listOf(
+                        fill,
+                        fill.copy(alpha = (fill.alpha * if (glass.glassEnabled) 0.86f else 1f).coerceIn(0f, 1f)),
+                    ),
                 ),
                 shape = shape,
             )
-            .border(1.dp, glass.glassBorder, shape)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        content = content,
+            .border(style.borderWidthDp.dp, borderBrush, shape),
+    ) {
+        if (glass.glassEnabled && glass.glassStrength > 0.25f) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Color.White.copy(alpha = if (glass.isDark) 0.24f * glass.glassStrength else 0.55f), Color.Transparent),
+                        ),
+                    ),
+            )
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+            content = content,
+        )
+    }
+}
+
+/** Interactive button honoring [ButtonAnimStyle], [UiStylePreset] shape, haptics, and state feedback. */
+@Composable
+fun AnimatedRabbitButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    buttonState: RabbitButtonState = RabbitButtonState.Normal,
+    testTag: String? = null,
+) {
+    val glass = RinGlass
+    val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val animEnabled = !glass.reducedMotion && glass.buttonAnimStyle != ButtonAnimStyle.SUBTLE_OFF
+    val shape = RoundedCornerShape(glass.uiStyle.buttonCornerDp.dp)
+
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed && animEnabled && enabled) 0.96f else 1.0f,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = 0.65f),
+        label = "rabbit_btn_scale",
     )
+
+    val pulseAlpha = if (animEnabled && glass.buttonAnimStyle == ButtonAnimStyle.NEON_PULSE && enabled) {
+        rememberInfiniteTransition(label = "rabbit_btn_pulse").animateFloat(
+            initialValue = 0.45f,
+            targetValue = 0.92f,
+            animationSpec = infiniteRepeatable(tween(950), RepeatMode.Reverse),
+            label = "pulse_alpha",
+        ).value
+    } else {
+        0.55f
+    }
+
+    val shimmerShift = if (animEnabled && glass.buttonAnimStyle == ButtonAnimStyle.GLASS_SHIMMER && enabled) {
+        rememberInfiniteTransition(label = "rabbit_btn_shimmer").animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(1800), RepeatMode.Restart),
+            label = "shimmer_shift",
+        ).value
+    } else {
+        0f
+    }
+
+    val bgBrush = when (buttonState) {
+        RabbitButtonState.Success -> SolidColor(Color(0xFF10B981))
+        RabbitButtonState.Error -> SolidColor(MaterialTheme.colorScheme.error)
+        else -> if (!enabled) {
+            SolidColor(MaterialTheme.colorScheme.surfaceVariant)
+        } else if (glass.buttonAnimStyle == ButtonAnimStyle.GLASS_SHIMMER && animEnabled) {
+            Brush.linearGradient(
+                colorStops = arrayOf(
+                    0f to glass.accent,
+                    (shimmerShift * 0.8f).coerceIn(0.05f, 0.85f) to Color.White.copy(alpha = 0.35f),
+                    1f to glass.secondaryAccent,
+                ),
+            )
+        } else {
+            Brush.linearGradient(listOf(glass.accent, glass.secondaryAccent))
+        }
+    }
+
+    val labelColor = if (!enabled) Muted else Color.White
+    val tagMod = if (testTag != null) Modifier.testTag(testTag) else Modifier
+    Box(
+        modifier = modifier
+            .then(tagMod)
+            .heightIn(min = 48.dp)
+            .scale(pressScale)
+            .then(
+                if (enabled && glass.buttonAnimStyle == ButtonAnimStyle.NEON_PULSE && animEnabled) {
+                    Modifier.shadow(10.dp, shape, ambientColor = glass.accent.copy(alpha = pulseAlpha), spotColor = glass.accent.copy(alpha = pulseAlpha))
+                } else {
+                    Modifier
+                },
+            )
+            .clip(shape)
+            .background(bgBrush, shape)
+            .border(1.dp, Color.White.copy(alpha = if (glass.buttonAnimStyle == ButtonAnimStyle.NEON_PULSE) pulseAlpha else 0.25f), shape)
+            .clickable(
+                enabled = enabled && buttonState != RabbitButtonState.Loading,
+                interactionSource = interactionSource,
+                indication = androidx.compose.material3.ripple(color = Color.White),
+                onClick = {
+                    if (glass.buttonAnimStyle != ButtonAnimStyle.SUBTLE_OFF) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                    onClick()
+                },
+            )
+            .padding(horizontal = 18.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (buttonState == RabbitButtonState.Loading) {
+                CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp, color = labelColor)
+            }
+            val displayText = when (buttonState) {
+                RabbitButtonState.Success -> "✓ $text"
+                RabbitButtonState.Error -> "! $text"
+                else -> text
+            }
+            Text(displayText, style = MaterialTheme.typography.labelLarge, color = labelColor)
+        }
+    }
 }
 
 /** A titled group of rows on a glassmorphic card. */

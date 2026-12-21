@@ -121,7 +121,7 @@ private fun resolveHomeStatus(
     state.phase == Phase.Listening -> HomeStatus(
         pillLabel = "MIC ON · Listening…",
         minimalStatus = "listening",
-        hint = "Listening continuously · Say \"Rin stop\" to pause",
+        hint = "Listening continuously · Say \"Rabbit stop\" to pause",
         phase = Phase.Listening,
         live = true,
     )
@@ -219,8 +219,8 @@ fun HomeScreen(
     val displayTitleName = userNickname.ifBlank { userName }.ifBlank { aiName }
     val accessibilityOn = ControlService.instance != null || backgroundStatus.accessibilityConnected
 
-    when (uiLayoutStyle) {
-        UiLayoutStyle.MINIMAL_MONOCHROME -> MinimalHomeLayout(
+    when (uiLayoutStyle.archetype) {
+        app.shilex.android.data.HomeArchetype.MINIMAL_FOCUS -> MinimalHomeLayout(
             aiName = aiName,
             state = state,
             now = now,
@@ -234,11 +234,13 @@ fun HomeScreen(
             onOpenSettings = { onOpenSettingsCategory(SettingsDest.Hub) },
             onOpenChat = onOpenChat,
         )
-        UiLayoutStyle.COMPANION_CARD -> CompanionHomeLayout(
+        app.shilex.android.data.HomeArchetype.COMPANION_DOCK,
+        app.shilex.android.data.HomeArchetype.COMMAND_SPLIT,
+        -> CompanionHomeLayout(
             aiName = aiName,
             displayTitleName = displayTitleName,
             bondScore = bondScore,
-            weather = weather,
+            weather = if (uiLayoutStyle.showWeather) weather else null,
             now = now,
             hasProblem = hasProblem,
             level = level,
@@ -254,7 +256,11 @@ fun HomeScreen(
             onSendStarter = onSendStarter,
             onOpenSettingsCategory = onOpenSettingsCategory,
         )
-        UiLayoutStyle.COSMIC_STUDIO -> CosmicStudioHomeLayout(
+        app.shilex.android.data.HomeArchetype.COSMIC_ORB,
+        app.shilex.android.data.HomeArchetype.PRO_DASHBOARD,
+        app.shilex.android.data.HomeArchetype.FLOATING_VOICE,
+        app.shilex.android.data.HomeArchetype.ZEN_COMPACT,
+        -> CosmicStudioHomeLayout(
             aiName = aiName,
             displayTitleName = displayTitleName,
             memoryCount = memoryCount,
@@ -266,6 +272,7 @@ fun HomeScreen(
             emotion = emotion,
             personality = personality,
             orbDesign = orbDesign,
+            uiLayoutStyle = uiLayoutStyle,
             animationsEnabled = animationsEnabled,
             lowEndSmoothMode = lowEndSmoothMode,
             accessibilityOn = accessibilityOn,
@@ -292,6 +299,7 @@ private fun CosmicStudioHomeLayout(
     emotion: Emotion,
     personality: PersonalityMode,
     orbDesign: OrbDesign,
+    uiLayoutStyle: UiLayoutStyle,
     animationsEnabled: Boolean,
     lowEndSmoothMode: Boolean,
     accessibilityOn: Boolean,
@@ -373,11 +381,20 @@ private fun CosmicStudioHomeLayout(
                 }
             }
 
+            if (uiLayoutStyle.showDashboardMetrics) {
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HomeMetricChip("Control", if (accessibilityOn) "ON" else "OFF", accessibilityOn, Modifier.weight(1f))
+                    HomeMetricChip("Memories", "$memoryCount", memoryCount > 0, Modifier.weight(1f))
+                    HomeMetricChip("Lang", replyLanguage.uppercase(), true, Modifier.weight(1f))
+                }
+            }
+
             Spacer(Modifier.height(6.dp))
 
             Box(
                 modifier = Modifier
-                    .size(274.dp)
+                    .size(uiLayoutStyle.orbSizeDp.dp)
                     .semantics { contentDescription = "$aiName 3D orb: ${now.pillLabel}" }
                     .testTag("rin_character_avatar")
                     .clickable(remember { MutableInteractionSource() }, indication = null) {
@@ -442,9 +459,10 @@ private fun CosmicStudioHomeLayout(
                 TaskCard(recentTask, Modifier.fillMaxWidth())
             }
 
-            Spacer(Modifier.height(16.dp))
-
-            WeatherCard(snapshot = weather, onRefresh = onRefreshWeather)
+            if (uiLayoutStyle.showWeather) {
+                Spacer(Modifier.height(16.dp))
+                WeatherCard(snapshot = weather, onRefresh = onRefreshWeather)
+            }
 
             Spacer(Modifier.height(12.dp))
 
@@ -861,6 +879,23 @@ private fun HomeQuickTile(
         Spacer(Modifier.height(6.dp))
         Text(title, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun HomeMetricChip(label: String, value: String, active: Boolean, modifier: Modifier = Modifier) {
+    val glass = RinGlass
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(glass.glassFill, shape)
+            .border(1.dp, if (active) glass.accent.copy(alpha = 0.45f) else glass.glassBorder, shape)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(value, style = MaterialTheme.typography.titleMedium, color = if (active) glass.accent else MaterialTheme.colorScheme.onSurface)
+        Text(label, style = MaterialTheme.typography.bodySmall, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

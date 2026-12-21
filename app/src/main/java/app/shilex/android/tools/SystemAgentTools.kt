@@ -239,6 +239,29 @@ object SystemAgentTools {
                     KeyVault(host.context).activeGeminiSlot = slotIdx
                     "Switched active Gemini key slot to #${slotIdx + 1}."
                 }
+                "performance_profile", "performance" -> {
+                    val profile = when {
+                        "low" in lower -> app.shilex.android.data.DevicePerformanceProfile.LOW_END
+                        "med" in lower -> app.shilex.android.data.DevicePerformanceProfile.MEDIUM_END
+                        "high" in lower -> app.shilex.android.data.DevicePerformanceProfile.HIGH_END
+                        else -> app.shilex.android.data.DevicePerformanceProfile.AUTO
+                    }
+                    settings.devicePerformanceProfile = profile
+                    "Performance profile set to ${profile.label}."
+                }
+                "color_harmony", "harmony" -> {
+                    val on = lower !in setOf("off", "false", "disable", "no")
+                    settings.colorHarmonyEnabled = on
+                    if (on) {
+                        val mode = app.shilex.android.ui.ColorHarmonyMode.entries.firstOrNull {
+                            lower in it.id || lower in it.label.lowercase()
+                        } ?: app.shilex.android.ui.ColorHarmonyMode.AUTO
+                        settings.colorHarmonyModeId = mode.id
+                        "Auto Color Harmony ON (${mode.label})."
+                    } else {
+                        "Auto Color Harmony turned OFF."
+                    }
+                }
                 else -> return Results.failed("unknown_setting", "Cannot change unknown setting '$setting'.")
             }
             return Results.done(summary)

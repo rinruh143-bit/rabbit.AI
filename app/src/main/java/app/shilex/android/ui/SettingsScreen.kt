@@ -90,7 +90,10 @@ enum class SettingsDest(val title: String, val subtitle: String) {
     GeminiKeyVault("Gemini 5-Key Vault & Coding AI", "Auto-switching slots, Coding Agent & Custom API"),
     ControlAndSecurity("Phone Control & Master Permissions", "Accessibility, scroll, install & persistent master authorization"),
     MemoryAndVoice("Infinite Memory, Wake Word & Mic", "Directives, Hey Rin wake engine, silent mode & hands-free voice"),
-    Appearance("Layouts, 22 Themes, Fonts & 23 Orbs", "3 UI layouts, 22 themes, animation quality, casual fonts & 700-dot orb"),
+    Appearance("Layouts, 25 Themes, Fonts & 25 Orbs", "20 UI models, 25 themes, animation quality, casual fonts & 700-dot orb"),
+    OrbStudio("URB Ball / Orb Studio (25 Designs)", "Live 3D preview, Black Hole, AI Wave, size, speed, glow & HEX"),
+    UiStudio("UI Studio (20 Layout Models)", "Real visual layout previews, Apply & Revert across 20 distinct layouts"),
+    ThemeStudio("Theme Studio & Color Harmony", "25 themes, 12 harmony modes, performance profile, glass & HEX"),
     BiometricsAndBackup("Voice Biometrics & Cloud Backup", "Voiceprint security, productivity tracking & JSON restore"),
     DeveloperAbout("Developer Profile", "MAHMUD · Brahmanbaria, Bangladesh · @ffrabbit801"),
 }
@@ -339,6 +342,9 @@ fun SettingsScreen(
                             onDirty = markDirty,
                         )
                         SettingsDest.Appearance -> AppearancePage(assistant = assistant, onDirty = markDirty)
+                        SettingsDest.OrbStudio -> OrbStudioPage(assistant = assistant, onDirty = markDirty)
+                        SettingsDest.UiStudio -> UiStudioPage(assistant = assistant, onDirty = markDirty)
+                        SettingsDest.ThemeStudio -> ThemeAndUiStudioPage(assistant = assistant, onDirty = markDirty)
                         SettingsDest.BiometricsAndBackup -> BiometricsAndBackupPage(assistant = assistant, onDirty = markDirty)
                         SettingsDest.DeveloperAbout -> DeveloperAboutPage(context = context)
                     }
@@ -495,12 +501,39 @@ private fun SettingsHubContent(
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }
-            if (matches("theme", "orb", "layout", "font", "color", "animation", "appearance")) {
+            if (matches("theme", "orb", "urb", "layout", "font", "color", "animation", "appearance", "studio", "glass", "button", "hex", "harmony", "performance")) {
                 SettingsCategoryRow(
                     icon = Icons.Filled.ColorLens,
-                    title = "UI Layouts, 22 Themes, Fonts & 23 Orbs",
-                    subtitle = "$appearanceSummary · টাচ-রোটেটেবল অরব ও অ্যানিমেশন কোয়ালিটি।",
-                    badge = "22 Themes",
+                    title = "URB Ball / Orb Studio (25 Designs)",
+                    subtitle = "Black Hole, AI Wave, Diamond Prism, 700-Dot Sphere, সাইজ, স্পিড ও HEX কালার।",
+                    badge = "25 Orbs",
+                    onClick = { onNavigate(SettingsDest.OrbStudio) },
+                    testTag = "settings_cat_orb_studio",
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsCategoryRow(
+                    icon = Icons.Filled.ColorLens,
+                    title = "UI Studio (20 Distinct Layouts)",
+                    subtitle = "প্রতিটি লেআউটের আসল ভিজ্যুয়াল প্রিভিউ দেখে Apply/Revert ও বর্ডার স্টাইল।",
+                    badge = "20 UIs",
+                    onClick = { onNavigate(SettingsDest.UiStudio) },
+                    testTag = "settings_cat_ui_studio",
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsCategoryRow(
+                    icon = Icons.Filled.ColorLens,
+                    title = "Theme Studio & Color Harmony",
+                    subtitle = "25টি থিম, 12টি অটো কালার হারমনি মোড, পারফরম্যান্স প্রোফাইল ও HEX ফন্ট।",
+                    badge = "25 Themes",
+                    onClick = { onNavigate(SettingsDest.ThemeStudio) },
+                    testTag = "settings_cat_theme_studio",
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingsCategoryRow(
+                    icon = Icons.Filled.ColorLens,
+                    title = "Quick Layouts, Themes & Mascot",
+                    subtitle = "$appearanceSummary · দ্রুত থিম ও ফ্লোটিং মাসকট।",
+                    badge = "Quick",
                     onClick = { onNavigate(SettingsDest.Appearance) },
                     testTag = "settings_cat_appearance",
                 )
@@ -611,39 +644,7 @@ private fun ControlAndSecurityPage(
     val oneTimeInstall by assistant.oneTimeInstallPermission.collectAsStateWithLifecycle()
     val persistentMaster by assistant.persistentMasterPermission.collectAsStateWithLifecycle()
 
-    var micGranted by remember {
-        mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED)
-    }
-    var notifGranted by remember {
-        mutableStateOf(Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
-    }
-    val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { micGranted = it }
-    val askNotif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { notifGranted = it }
-
-    val openSettingsIntent = { action: String ->
-        runCatching { context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-    }
-
-    Section("Core System Permissions") {
-        InfoRow("Microphone Access", "ভয়েস কমান্ড শোনার ও কথা বলার জন্য মাইক্রোফোন অনুমতি আবশ্যক।") {
-            if (micGranted) SelectedBadge("Granted ✓") else Button(onClick = { askMic.launch(Manifest.permission.RECORD_AUDIO) }) { Text("Grant") }
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            InfoRow("Notifications", "ব্যাকগ্রাউন্ড সার্ভিস ও রিমাইন্ডার সচল রাখার জন্য নোটিফিকেশন অনুমতি প্রয়োজন।") {
-                if (notifGranted) SelectedBadge("Granted ✓") else Button(onClick = { askNotif.launch(Manifest.permission.POST_NOTIFICATIONS) }) { Text("Grant") }
-            }
-        }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        ControlCard(Modifier.padding(vertical = 6.dp), showWhenOn = true)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        InfoRow("Battery Optimization", "ব্যাটারি আনরেস্ট্রিক্টেড রাখলে ব্যাকগ্রাউন্ডে রিন বন্ধ হয়ে যাবে না (${if (batteryExempt) "Unrestricted ✓" else "Optimize Off Recommended"})।") {
-            TextButton(onClick = { openSettingsIntent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) }) { Text(if (batteryExempt) "Manage" else "Allow") }
-        }
-        InfoRow("Default Assistant App", "হোম বা পাওয়ার বাটনে চাপ দিয়ে সরাসরি RIN AI ওপেন করার সেটিংস।") {
-            TextButton(onClick = { openSettingsIntent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS) }) { Text("Open") }
-        }
-    }
+    PermissionCenterSection(assistant = assistant, batteryExempt = batteryExempt)
 
     Section("Master Authorization & Scroll Controls") {
         SwitchRow(

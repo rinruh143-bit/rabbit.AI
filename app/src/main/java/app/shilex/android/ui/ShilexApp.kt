@@ -122,6 +122,20 @@ fun ShilexApp(assistant: AssistantViewModel) {
     val fontColorOption by assistant.fontColorOption.collectAsStateWithLifecycle()
     val bondScore by assistant.bondScoreFlow.collectAsStateWithLifecycle()
     val orbDesign by assistant.orbDesign.collectAsStateWithLifecycle()
+    val uiStylePreset by assistant.uiStylePreset.collectAsStateWithLifecycle()
+    val buttonAnimStyle by assistant.buttonAnimStyle.collectAsStateWithLifecycle()
+    val customFontHex by assistant.customFontHex.collectAsStateWithLifecycle()
+    val fontScaleFactor by assistant.fontScaleFactor.collectAsStateWithLifecycle()
+    val glassStrength by assistant.glassStrength.collectAsStateWithLifecycle()
+    val reducedMotion by assistant.reducedMotion.collectAsStateWithLifecycle()
+    val orbSizeScale by assistant.orbSizeScale.collectAsStateWithLifecycle()
+    val orbAnimSpeed by assistant.orbAnimSpeed.collectAsStateWithLifecycle()
+    val orbGlowIntensity by assistant.orbGlowIntensity.collectAsStateWithLifecycle()
+    val orbParticleDensity by assistant.orbParticleDensity.collectAsStateWithLifecycle()
+    val orbCustomHex by assistant.orbCustomHex.collectAsStateWithLifecycle()
+    val colorHarmonyEnabled by assistant.colorHarmonyEnabled.collectAsStateWithLifecycle()
+    val colorHarmonyModeId by assistant.colorHarmonyModeId.collectAsStateWithLifecycle()
+    val colorHarmonyBaseHex by assistant.colorHarmonyBaseHex.collectAsStateWithLifecycle()
     val animationsOn by assistant.animationsEnabled.collectAsStateWithLifecycle()
     val glassOn by assistant.glassEnabled.collectAsStateWithLifecycle()
     val lowEndSmooth by assistant.lowEndPerformanceMode.collectAsStateWithLifecycle()
@@ -152,6 +166,20 @@ fun ShilexApp(assistant: AssistantViewModel) {
         fontStyleOption = fontStyleOption,
         fontColorOption = fontColorOption,
         glassEnabled = glassOn,
+        uiStylePreset = uiStylePreset,
+        buttonAnimStyle = buttonAnimStyle,
+        customFontHex = customFontHex,
+        fontScaleFactor = fontScaleFactor,
+        glassStrength = glassStrength,
+        reducedMotion = reducedMotion,
+        orbSizeScale = orbSizeScale,
+        orbAnimSpeed = orbAnimSpeed,
+        orbGlowIntensity = orbGlowIntensity,
+        orbParticleDensity = orbParticleDensity,
+        orbCustomHex = orbCustomHex,
+        colorHarmonyEnabled = colorHarmonyEnabled,
+        colorHarmonyModeId = colorHarmonyModeId,
+        colorHarmonyBaseHex = colorHarmonyBaseHex,
     ) {
         val glass = RinGlass
         Box(
@@ -407,7 +435,7 @@ private fun Content(
                     }
                 }
             } else {
-                val hideBottomBarOnMinimalHome = uiLayoutStyle == UiLayoutStyle.MINIMAL_MONOCHROME && tab == Tab.Home.ordinal
+                val hideBottomBarOnMinimalHome = uiLayoutStyle.hideBottomBarOnHome && tab == Tab.Home.ordinal
                 Scaffold(
                     containerColor = Color.Transparent,
                     bottomBar = {

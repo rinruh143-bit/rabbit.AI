@@ -21,8 +21,12 @@ import app.shilex.android.audio.VoiceBiometrics
 import app.shilex.android.data.AccentColorOption
 import app.shilex.android.data.AnimationQuality
 import app.shilex.android.data.AppThemePreset
+import app.shilex.android.data.ButtonAnimStyle
 import app.shilex.android.data.CompactResponseMode
 import app.shilex.android.data.ConversationStyle
+import app.shilex.android.data.DeviceCapabilityDetector
+import app.shilex.android.data.DeviceHardwareReport
+import app.shilex.android.data.DevicePerformanceProfile
 import app.shilex.android.data.FontColorOption
 import app.shilex.android.data.FontStyleOption
 import app.shilex.android.data.GeminiSlotInfo
@@ -31,6 +35,7 @@ import app.shilex.android.data.Settings
 import app.shilex.android.data.SettingsSnapshot
 import app.shilex.android.data.ThemePreference
 import app.shilex.android.data.UiLayoutStyle
+import app.shilex.android.data.UiStylePreset
 import app.shilex.android.data.UsageStats
 import app.shilex.android.data.VoiceOption
 import app.shilex.android.data.VoiceSelectionMode
@@ -124,6 +129,53 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _orbDesign = MutableStateFlow(settings.orbDesign)
     val orbDesign: StateFlow<OrbDesign> = _orbDesign.asStateFlow()
+
+    private val _uiStylePreset = MutableStateFlow(settings.uiStylePreset)
+    val uiStylePreset: StateFlow<UiStylePreset> = _uiStylePreset.asStateFlow()
+
+    private val _buttonAnimStyle = MutableStateFlow(settings.buttonAnimStyle)
+    val buttonAnimStyle: StateFlow<ButtonAnimStyle> = _buttonAnimStyle.asStateFlow()
+
+    private val _customFontHex = MutableStateFlow(settings.customFontHex)
+    val customFontHex: StateFlow<String> = _customFontHex.asStateFlow()
+
+    private val _fontScaleFactor = MutableStateFlow(settings.fontScaleFactor)
+    val fontScaleFactor: StateFlow<Float> = _fontScaleFactor.asStateFlow()
+
+    private val _glassStrength = MutableStateFlow(settings.glassStrength)
+    val glassStrength: StateFlow<Float> = _glassStrength.asStateFlow()
+
+    private val _reducedMotion = MutableStateFlow(settings.reducedMotion)
+    val reducedMotion: StateFlow<Boolean> = _reducedMotion.asStateFlow()
+
+    private val _orbSizeScale = MutableStateFlow(settings.orbSizeScale)
+    val orbSizeScale: StateFlow<Float> = _orbSizeScale.asStateFlow()
+
+    private val _orbAnimSpeed = MutableStateFlow(settings.orbAnimSpeed)
+    val orbAnimSpeed: StateFlow<Float> = _orbAnimSpeed.asStateFlow()
+
+    private val _orbGlowIntensity = MutableStateFlow(settings.orbGlowIntensity)
+    val orbGlowIntensity: StateFlow<Float> = _orbGlowIntensity.asStateFlow()
+
+    private val _orbParticleDensity = MutableStateFlow(settings.orbParticleDensity)
+    val orbParticleDensity: StateFlow<Float> = _orbParticleDensity.asStateFlow()
+
+    private val _orbCustomHex = MutableStateFlow(settings.orbCustomHex)
+    val orbCustomHex: StateFlow<String> = _orbCustomHex.asStateFlow()
+
+    private val _devicePerformanceProfile = MutableStateFlow(settings.devicePerformanceProfile)
+    val devicePerformanceProfile: StateFlow<DevicePerformanceProfile> = _devicePerformanceProfile.asStateFlow()
+
+    val hardwareReport: DeviceHardwareReport = DeviceCapabilityDetector.detect(app)
+
+    private val _colorHarmonyEnabled = MutableStateFlow(settings.colorHarmonyEnabled)
+    val colorHarmonyEnabled: StateFlow<Boolean> = _colorHarmonyEnabled.asStateFlow()
+
+    private val _colorHarmonyModeId = MutableStateFlow(settings.colorHarmonyModeId)
+    val colorHarmonyModeId: StateFlow<String> = _colorHarmonyModeId.asStateFlow()
+
+    private val _colorHarmonyBaseHex = MutableStateFlow(settings.colorHarmonyBaseHex)
+    val colorHarmonyBaseHex: StateFlow<String> = _colorHarmonyBaseHex.asStateFlow()
 
     private val _animationsEnabled = MutableStateFlow(settings.animationsEnabled)
     val animationsEnabled: StateFlow<Boolean> = _animationsEnabled.asStateFlow()
@@ -239,6 +291,21 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         _animationQuality.value = settings.animationQuality
         _backgroundWakeWordEnabled.value = settings.backgroundWakeWordEnabled
         _orbDesign.value = settings.orbDesign
+        _uiStylePreset.value = settings.uiStylePreset
+        _buttonAnimStyle.value = settings.buttonAnimStyle
+        _customFontHex.value = settings.customFontHex
+        _fontScaleFactor.value = settings.fontScaleFactor
+        _glassStrength.value = settings.glassStrength
+        _reducedMotion.value = settings.reducedMotion
+        _orbSizeScale.value = settings.orbSizeScale
+        _orbAnimSpeed.value = settings.orbAnimSpeed
+        _orbGlowIntensity.value = settings.orbGlowIntensity
+        _orbParticleDensity.value = settings.orbParticleDensity
+        _orbCustomHex.value = settings.orbCustomHex
+        _devicePerformanceProfile.value = settings.devicePerformanceProfile
+        _colorHarmonyEnabled.value = settings.colorHarmonyEnabled
+        _colorHarmonyModeId.value = settings.colorHarmonyModeId
+        _colorHarmonyBaseHex.value = settings.colorHarmonyBaseHex
         _animationsEnabled.value = settings.animationsEnabled
         _waveformEnabled.value = settings.waveformEnabled
         _glassEnabled.value = settings.glassmorphismEnabled
@@ -363,6 +430,33 @@ class AssistantViewModel(app: Application) : AndroidViewModel(app) {
         RinController.get(getApplication()).syncWakeEngine()
     }
     fun setOrbDesign(design: OrbDesign) { settings.orbDesign = design; _orbDesign.value = design }
+    fun setUiStylePreset(style: UiStylePreset) { settings.uiStylePreset = style; _uiStylePreset.value = style }
+    fun setButtonAnimStyle(style: ButtonAnimStyle) { settings.buttonAnimStyle = style; _buttonAnimStyle.value = style }
+    fun setCustomFontHex(hex: String) { settings.customFontHex = hex; _customFontHex.value = settings.customFontHex }
+    fun setFontScaleFactor(scale: Float) { settings.fontScaleFactor = scale; _fontScaleFactor.value = settings.fontScaleFactor }
+    fun setGlassStrength(strength: Float) { settings.glassStrength = strength; _glassStrength.value = settings.glassStrength }
+    fun setReducedMotion(enabled: Boolean) { settings.reducedMotion = enabled; _reducedMotion.value = enabled }
+    fun setOrbSizeScale(scale: Float) { settings.orbSizeScale = scale; _orbSizeScale.value = settings.orbSizeScale }
+    fun setOrbAnimSpeed(speed: Float) { settings.orbAnimSpeed = speed; _orbAnimSpeed.value = settings.orbAnimSpeed }
+    fun setOrbGlowIntensity(glow: Float) { settings.orbGlowIntensity = glow; _orbGlowIntensity.value = settings.orbGlowIntensity }
+    fun setOrbParticleDensity(density: Float) { settings.orbParticleDensity = density; _orbParticleDensity.value = settings.orbParticleDensity }
+    fun setOrbCustomHex(hex: String) { settings.orbCustomHex = hex; _orbCustomHex.value = settings.orbCustomHex }
+    fun setDevicePerformanceProfile(profile: DevicePerformanceProfile) {
+        settings.devicePerformanceProfile = profile
+        val eff = DeviceCapabilityDetector.effectiveProfile(getApplication(), profile)
+        if (profile == DevicePerformanceProfile.AUTO) {
+            settings.animationQuality = eff.animQuality
+            settings.lowEndPerformanceMode = eff.lowEndSmooth
+            settings.glassmorphismEnabled = eff.allowGlass
+        }
+        syncSettingsFlows()
+    }
+    fun setColorHarmonyEnabled(enabled: Boolean) { settings.colorHarmonyEnabled = enabled; _colorHarmonyEnabled.value = enabled }
+    fun setColorHarmonyModeId(modeId: String) { settings.colorHarmonyModeId = modeId; _colorHarmonyModeId.value = settings.colorHarmonyModeId }
+    fun setColorHarmonyBaseHex(hex: String) { settings.colorHarmonyBaseHex = hex; _colorHarmonyBaseHex.value = settings.colorHarmonyBaseHex }
+    fun exportCustomizationPresetJson(): String = settings.exportCustomizationPresetJson()
+    fun importCustomizationPresetJson(raw: String): Boolean = settings.importCustomizationPresetJson(raw).also { if (it) syncSettingsFlows() }
+    fun resetStudioToDefault() { settings.resetStudioToDefault(); syncSettingsFlows() }
     fun setThemePreference(pref: ThemePreference) { settings.themePreference = pref }
     fun setAccentColor(option: AccentColorOption) { settings.accentColor = option }
     fun setAnimationsEnabled(enabled: Boolean) { settings.animationsEnabled = enabled }

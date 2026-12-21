@@ -37,6 +37,7 @@ object Capabilities {
         Capability("play_song", "Play a song", Risk.Low),
         Capability("media_control", "Control music", Risk.Low),
         Capability("device_control", "Phone controls", Risk.Low),
+        Capability("device_settings", "Android settings & status", Risk.Low),
         Capability("get_current_datetime", "Check the time", Risk.Low),
         Capability("get_weather", "Check the weather", Risk.Low),
         Capability("open_web_search", "Search the web", Risk.Low),

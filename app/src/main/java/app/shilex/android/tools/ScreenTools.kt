@@ -140,9 +140,10 @@ object ScreenTools {
 
         override fun declaration() = Schema.function(
             name,
-            "Types text into a field (replacing what's there). Doesn't send; tap Send separately.",
+            "Types text into a field. Preserves existing draft text by default (appends); set preserve_existing=false only when the user explicitly asks to replace or clear the field. Doesn't send; tap Send separately.",
             Schema.string("text", "Exactly what to type, in the user's words.", required = true),
             Schema.integer("number", "Field number from ui_read; empty for the focused field."),
+            Schema.boolean("preserve_existing", "Default true: keep existing draft text and append. Set false only to overwrite/replace."),
         )
 
         override suspend fun run(args: JSONObject, host: ToolHost): JSONObject {
@@ -153,8 +154,18 @@ object ScreenTools {
                 ?.takeIf { it.isEditable }
                 ?: return Results.failed("no_field", "No text field selected. Call ui_read and give the field's number.")
             if (ControlRules.blocked(field.packageName?.toString().orEmpty())) return blocked("this app")
-            if (!service.type(field, args.text("text"))) return Results.failed("type_failed", "Typing didn't work in that field.")
-            return afterAction(service, "Typed it.")
+            val incoming = args.text("text")
+            val preserveExisting = args.optBoolean("preserve_existing", true)
+            val currentText = field.text?.toString().orEmpty()
+            val hintText = field.hintText?.toString().orEmpty()
+            val finalText = if (preserveExisting && currentText.isNotBlank() && currentText != hintText && !currentText.endsWith(incoming)) {
+                "$currentText $incoming"
+            } else {
+                incoming
+            }
+            if (!service.type(field, finalText)) return Results.failed("type_failed", "Typing didn't work in that field.")
+            val note = if (finalText != incoming) "Appended text (kept existing draft)." else "Typed it."
+            return afterAction(service, note)
         }
     }
 

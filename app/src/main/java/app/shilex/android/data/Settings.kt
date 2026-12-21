@@ -78,11 +78,52 @@ enum class AccentColorOption(val id: String, val label: String, val primaryHex: 
     }
 }
 
-/** Full-app UI Layout Designs switchable in Settings. */
-enum class UiLayoutStyle(val id: String, val label: String, val detail: String) {
-    COSMIC_STUDIO("cosmic_studio", "Cosmic Studio", "Interactive 3D orb, weather card, quick tiles & bottom navigation."),
-    MINIMAL_MONOCHROME("minimal_monochrome", "Minimal Focus", "Clean centered 3D orb, monospace status line & plain settings link."),
-    COMPANION_CARD("companion_card", "Companion Dock", "Rotatable 3D orb with emotion bond badge & live quick starters."),
+/** Structural archetype controlling how HomeScreen arranges headers, orb, cards, and navigation. */
+enum class HomeArchetype {
+    COSMIC_ORB,
+    MINIMAL_FOCUS,
+    COMPANION_DOCK,
+    PRO_DASHBOARD,
+    COMMAND_SPLIT,
+    FLOATING_VOICE,
+    ZEN_COMPACT,
+}
+
+/** 20 genuinely distinct full-app UI Layout Models switchable in UI Studio. */
+enum class UiLayoutStyle(
+    val id: String,
+    val label: String,
+    val detail: String,
+    val archetype: HomeArchetype,
+    val orbSizeDp: Int = 264,
+    val hideBottomBarOnHome: Boolean = false,
+    val showWeather: Boolean = true,
+    val showStarters: Boolean = false,
+    val showDashboardMetrics: Boolean = false,
+    val compactHeader: Boolean = false,
+    val orbTopAligned: Boolean = false,
+    val roundedHeaderPill: Boolean = false,
+) {
+    COSMIC_STUDIO("cosmic_studio", "Cosmic Studio", "Interactive 3D orb, weather card, quick tiles & bottom navigation.", HomeArchetype.COSMIC_ORB, 274),
+    MINIMAL_MONOCHROME("minimal_monochrome", "Minimal Focus", "Clean centered 3D orb, monospace status line & plain settings link.", HomeArchetype.MINIMAL_FOCUS, 310, hideBottomBarOnHome = true, showWeather = false, compactHeader = true),
+    COMPANION_CARD("companion_card", "Companion Dock", "Rotatable 3D orb with emotion bond badge & live quick starters.", HomeArchetype.COMPANION_DOCK, 230, showStarters = true),
+    PRO_DASHBOARD("pro_dashboard", "Professional Dashboard", "Live AI status grid, metrics row, quick control tiles & weather.", HomeArchetype.PRO_DASHBOARD, 178, showDashboardMetrics = true, compactHeader = true),
+    HOLOGRAPHIC_DECK("holographic_deck", "Holographic Deck", "Top floating telemetry strip, glowing orb deck & action rail.", HomeArchetype.PRO_DASHBOARD, 204, showDashboardMetrics = true, roundedHeaderPill = true),
+    GALAXY_COMMAND("galaxy_command", "Galaxy Command", "Wide command header, elevated orbital sphere & quick dock.", HomeArchetype.COSMIC_ORB, 250, roundedHeaderPill = true),
+    GLASSMORPHIC_ASSISTANT("glassmorphic_assistant", "Glassmorphism Assistant", "Translucent floating cards layered under a luminous voice sphere.", HomeArchetype.COMMAND_SPLIT, 210, showStarters = true, roundedHeaderPill = true),
+    ORB_CENTERED_PRO("orb_centered_pro", "Orb-Centered Pro", "Full-focus centerpiece orb with compact status pill & instant mic.", HomeArchetype.FLOATING_VOICE, 300, showWeather = false),
+    COMPACT_ASSISTANT("compact_assistant", "Compact Assistant", "Tight single-hand layout with small orb, weather & quick actions.", HomeArchetype.ZEN_COMPACT, 162, compactHeader = true),
+    CONTROL_PANEL_UI("control_panel_ui", "Advanced Control Panel", "System permissions, memory, API slots & automation dashboard.", HomeArchetype.PRO_DASHBOARD, 152, showDashboardMetrics = true, showWeather = false),
+    FLOATING_NAV_STUDIO("floating_nav_studio", "Dynamic Floating Nav", "Floating pill header, responsive orb & curved action cards.", HomeArchetype.FLOATING_VOICE, 244, roundedHeaderPill = true),
+    PRODUCTIVITY_CLEAN("productivity_clean", "Clean Productivity", "Weather summary, task focus card, starters & slim voice orb.", HomeArchetype.COMMAND_SPLIT, 172, showStarters = true, showDashboardMetrics = true, compactHeader = true),
+    AI_WORKSPACE("ai_workspace", "Modern AI Workspace", "Split workspace: top live orb dock + lower prompt cards.", HomeArchetype.COMMAND_SPLIT, 190, showStarters = true),
+    DARK_COCKPIT("dark_cockpit", "Premium Dark Cockpit", "Tactical HUD metrics header, precision orb & quick toggles.", HomeArchetype.PRO_DASHBOARD, 220, showDashboardMetrics = true, orbTopAligned = true),
+    LIGHT_ELEGANT("light_elegant", "Elegant Light Studio", "Airy minimal header, soft spacing, calm orb & quick starters.", HomeArchetype.COMPANION_DOCK, 216, showStarters = true, roundedHeaderPill = true),
+    VISUAL_INTERACTIVE("visual_interactive", "Interactive Visual", "Oversized touch-rotatable 3D orb with sleek emotion badge.", HomeArchetype.FLOATING_VOICE, 318, hideBottomBarOnHome = false, showWeather = false),
+    SPLIT_SCREEN_AI("split_screen_ai", "Split-Screen AI", "Balanced upper orb viewport & lower live conversation starters.", HomeArchetype.COMMAND_SPLIT, 214, showStarters = true, showWeather = false),
+    FLOATING_COMMAND("floating_command", "Floating Command", "Compact floating orb bar with instant prompt shortcuts.", HomeArchetype.ZEN_COMPACT, 148, showStarters = true, roundedHeaderPill = true),
+    VOICE_FIRST_MINIMAL("voice_first_minimal", "Minimal Voice-First", "Distraction-free voice sphere, clean transcript cue & mute pill.", HomeArchetype.MINIMAL_FOCUS, 286, hideBottomBarOnHome = false, showWeather = false),
+    AUTOMATION_HUB("automation_hub", "Automation Dashboard", "Live accessibility, notification, API & device action center.", HomeArchetype.PRO_DASHBOARD, 166, showDashboardMetrics = true, showStarters = true),
     ;
 
     companion object {
@@ -186,7 +227,55 @@ enum class AnimationQuality(val id: String, val label: String, val bnGuide: Stri
     }
 }
 
-/** 22 full-app UI & Theme Presets applied across every screen, card, navigation bar, and orb. */
+/** 12 distinct visual UI Style systems modifying cards, borders, corners, glass, shadows, and buttons. */
+enum class UiStylePreset(
+    val id: String,
+    val label: String,
+    val bnGuide: String,
+    val cardCornerDp: Int,
+    val buttonCornerDp: Int,
+    val borderWidthDp: Float,
+    val glassAlphaDark: Float,
+    val glassAlphaLight: Float,
+    val glowAlpha: Float,
+    val borderAccentTint: Float,
+    val elevationDp: Int,
+) {
+    PREMIUM_GLASS("premium_glass", "Premium Glassmorphism", "আসল স্বচ্ছ গ্লাস কার্ড, হালকা বর্ডার ও গভীর ব্যাকড্রপ।", 20, 16, 1.0f, 0.78f, 0.86f, 0.20f, 0.12f, 4),
+    FUTURISTIC_CYBER("futuristic_cyber", "Futuristic Cyber UI", "শার্প কোণা, উজ্জ্বল সায়ান-অ্যাক্সেন্ট ফ্রেম ও হাই-টেক বর্ডার।", 8, 6, 1.6f, 0.88f, 0.92f, 0.42f, 0.58f, 6),
+    MINIMAL_PREMIUM("minimal_premium", "Minimal Premium UI", "সফট স্লিম বর্ডার, পরিষ্কার স্পেসিং ও শান্ত এলিগ্যান্ট কার্ড।", 16, 12, 0.6f, 0.94f, 0.98f, 0.04f, 0.05f, 1),
+    LIQUID_GLASS("liquid_glass", "Liquid Glass UI", "তরল কাঁচের মতো অতিরিক্ত গোল কোণা ও স্মুথ ফ্লুয়িড শিমার।", 28, 24, 1.1f, 0.64f, 0.76f, 0.28f, 0.30f, 8),
+    HOLOGRAPHIC("holographic", "Holographic Interface", "দ্বৈত রঙের হলোগ্রাফিক বর্ডার ও হালকা প্রিজম গ্লো।", 18, 20, 1.5f, 0.72f, 0.84f, 0.38f, 0.62f, 7),
+    MODERN_MATERIAL("modern_material", "Modern Material UI", "ক্লিন ম্যাটেরিয়াল ৩ সারফেস ও ব্যালেন্সড শ্যাডো।", 22, 22, 0.8f, 0.92f, 0.96f, 0.10f, 0.16f, 5),
+    FLOATING_CARD("floating_card", "Floating Card UI", "উঁচু ভাসমান কার্ড, নরম শ্যাডো ও প্রশস্ত বর্ডার হাইলাইট।", 24, 18, 1.0f, 0.86f, 0.94f, 0.24f, 0.20f, 12),
+    NEON_DARK("neon_dark", "Neon Dark UI", "গাঢ় ব্ল্যাক সারফেস ও উজ্জ্বল নিয়ন গ্লোয়িং আউটলাইন।", 14, 12, 1.8f, 0.92f, 0.95f, 0.55f, 0.78f, 8),
+    SOFT_LUXURY("soft_luxury", "Soft Luxury UI", "নরম পিল-স্টাইল বাটন ও মসৃণ প্রিমিয়াম বর্ডার ফিনিশ।", 26, 28, 0.9f, 0.84f, 0.92f, 0.16f, 0.26f, 6),
+    AI_DASHBOARD("ai_dashboard", "Advanced AI Dashboard", "ড্যাশবোর্ড স্টাইল টাইট কোণা ও ট্যাকটিকাল ফ্রেম বর্ডার।", 10, 8, 1.2f, 0.90f, 0.94f, 0.18f, 0.42f, 4),
+    CRYSTAL_INTERFACE("crystal_interface", "Crystal Interface", "ক্রিস্টাল স্বচ্ছতা, সূক্ষ্ম সাদা বর্ডার ও উজ্জ্বল প্রতিফলন।", 14, 14, 1.3f, 0.58f, 0.70f, 0.30f, 0.24f, 9),
+    DYNAMIC_AURORA("dynamic_aurora", "Dynamic Aurora UI", "অরোরা গ্রেডিয়েন্ট বর্ডার ও উজ্জ্বল বায়বীয় সারফেস।", 22, 20, 1.4f, 0.74f, 0.82f, 0.36f, 0.52f, 7),
+    ;
+
+    companion object {
+        fun fromId(id: String?): UiStylePreset =
+            entries.firstOrNull { it.id == id } ?: PREMIUM_GLASS
+    }
+}
+
+/** Selectable animated button interaction modes. */
+enum class ButtonAnimStyle(val id: String, val label: String, val bnGuide: String) {
+    SMOOTH_PRESS("smooth_press", "Smooth Press & Haptic", "বাটনে চাপ দিলে নরম স্কেল ও হালকা ভাইব্রেশন।"),
+    NEON_PULSE("neon_pulse", "Neon Glow Pulse", "সক্রিয় বাটনে হালকা নিয়ন গ্লো ও স্পন্দন।"),
+    GLASS_SHIMMER("glass_shimmer", "Glass Reflection", "বাটনের ওপর দিয়ে সূক্ষ্ম কাঁচের আলো প্রবাহিত হবে।"),
+    SUBTLE_OFF("subtle_off", "Minimal / Off", "কোনো বাড়তি বাটন অ্যানিমেশন ছাড়া ফাস্ট রেসপন্স।"),
+    ;
+
+    companion object {
+        fun fromId(id: String?): ButtonAnimStyle =
+            entries.firstOrNull { it.id == id } ?: SMOOTH_PRESS
+    }
+}
+
+/** 25 full-app UI & Theme Presets applied across every screen, card, navigation bar, and orb. */
 enum class AppThemePreset(
     val id: String,
     val label: String,
@@ -219,6 +308,9 @@ enum class AppThemePreset(
     HOLO_FUTURE("holo_future", "Holographic Future", true, 0xFF38BDF8, 0xFFE879F9, 0xFF070814, 0xFF161333, 0xFF121229),
     ARCTIC_FROST("arctic_frost", "Arctic Ice", false, 0xFF0284C7, 0xFF6366F1, 0xFFF1F5F9, 0xFFE0E7FF, 0xFFFFFFFF),
     PEARL_MINIMAL("pearl_minimal", "Pearl Minimal", false, 0xFFDB2777, 0xFF9333EA, 0xFFFAF8FC, 0xFFF3E8FF, 0xFFFFFFFF),
+    DARK_GLASS("dark_glass", "Dark Glass", true, 0xFF38BDF8, 0xFF94A3B8, 0xFF05070B, 0xFF10151F, 0xFF0F141E),
+    ROSE_GOLD_GLASS("rose_gold_glass", "Rose Gold Glass", true, 0xFFE8A49C, 0xFFF3C6BE, 0xFF120A0C, 0xFF28161A, 0xFF211216),
+    BLUE_DIAMOND("blue_diamond", "Blue Diamond", true, 0xFF00E5FF, 0xFF3B82F6, 0xFF030A16, 0xFF0A2442, 0xFF0B1C34),
     ;
 
     companion object {
@@ -227,36 +319,38 @@ enum class AppThemePreset(
     }
 }
 
-/** 23 distinct animated & hand-rotatable 3D ORB ball visual designs reacting to voice and emotion. */
+/** 25 distinct animated & hand-rotatable 3D ORB ball visual designs reacting to voice and emotion. */
 enum class OrbDesign(
     val id: String,
     val label: String,
     val primaryHex: Long,
     val secondaryHex: Long,
 ) {
-    COSMIC_SPHERE("cosmic_sphere", "Cosmic Sphere", 0xFFFF2E63, 0xFFA855F7),
+    COSMIC_SPHERE("cosmic_sphere", "Classic Rabbit Orb", 0xFFFF2E63, 0xFFA855F7),
     MONOCHROME_SPHERE("monochrome_sphere", "Monochrome 700-Dot", 0xFFFFFFFF, 0xFF808080),
     CYBER_PULSE("cyber_pulse", "Cyber Pulse", 0xFF22D3EE, 0xFF3B82F6),
     SOLAR_FLARE("solar_flare", "Solar Flare", 0xFFF59E0B, 0xFFEF4444),
     NEURAL_MATRIX("neural_matrix", "Neural Matrix", 0xFF10B981, 0xFF22D3EE),
-    AURORA_VEIL("aurora_veil", "Aurora Veil", 0xFF34D399, 0xFFA855F7),
-    GALAXY_VORTEX("galaxy_vortex", "Galaxy Vortex", 0xFFC084FC, 0xFFEC4899),
-    CRIMSON_HEART("crimson_heart", "Crimson Heart", 0xFFFF1E56, 0xFFFF8FAB),
+    AURORA_VEIL("aurora_veil", "Aurora Wave", 0xFF34D399, 0xFFA855F7),
+    GALAXY_VORTEX("galaxy_vortex", "Galaxy Core", 0xFFC084FC, 0xFFEC4899),
+    CRIMSON_HEART("crimson_heart", "Digital Pulse", 0xFFFF1E56, 0xFFFF8FAB),
     QUANTUM_CUBE("quantum_cube", "Quantum Lattice", 0xFF60A5FA, 0xFF38BDF8),
-    CRYSTAL_PRISM("crystal_prism", "Crystal Prism", 0xFFE0F2FE, 0xFF7DD3FC),
-    STARDUST_HALO("stardust_halo", "Stardust Halo", 0xFFFDE047, 0xFFA855F7),
-    PLASMA_WAVE("plasma_wave", "Plasma Wave", 0xFFF43F5E, 0xFF8B5CF6),
-    OCEAN_TIDE("ocean_tide", "Ocean Tide", 0xFF06B6D4, 0xFF2DD4BF),
-    SAKURA_ORBIT("sakura_orbit", "Sakura Orbit", 0xFFF472B6, 0xFFFBCFE8),
+    CRYSTAL_PRISM("crystal_prism", "Diamond Prism", 0xFFE0F2FE, 0xFF7DD3FC),
+    STARDUST_HALO("stardust_halo", "Floating Particle", 0xFFFDE047, 0xFFA855F7),
+    PLASMA_WAVE("plasma_wave", "Cosmic Plasma", 0xFFF43F5E, 0xFF8B5CF6),
+    OCEAN_TIDE("ocean_tide", "Liquid Crystal", 0xFF06B6D4, 0xFF2DD4BF),
+    SAKURA_ORBIT("sakura_orbit", "Electric Aura", 0xFFF472B6, 0xFFFBCFE8),
     OBSIDIAN_ECLIPSE("obsidian_eclipse", "Obsidian Eclipse", 0xFFF97316, 0xFF475569),
-    ELECTRIC_ARC("electric_arc", "Electric Arc", 0xFF38BDF8, 0xFFE879F9),
-    EMERALD_GUARDIAN("emerald_guardian", "Emerald Guardian", 0xFF059669, 0xFF6EE7B7),
-    SUNSET_EMBER("sunset_ember", "Sunset Ember", 0xFFFB7185, 0xFFFBBF24),
-    MONOCHROME_ZEN("monochrome_zen", "Monochrome Zen", 0xFFF8FAFC, 0xFF94A3B8),
-    HOLOGRAM_GRID("hologram_grid", "Hologram Grid", 0xFF2DD4BF, 0xFF818CF8),
-    ROSE_QUARTZ("rose_quartz", "Rose Quartz", 0xFFFB7185, 0xFFF9A8D4),
-    HYPER_NOVA("hyper_nova", "Hyper Nova", 0xFFFF5F6D, 0xFFFFC371),
-    VELVET_RING("velvet_ring", "Velvet Saturn", 0xFFA855F7, 0xFF22D3EE),
+    ELECTRIC_ARC("electric_arc", "Magnetic Energy", 0xFF38BDF8, 0xFFE879F9),
+    EMERALD_GUARDIAN("emerald_guardian", "Cybernetic Core", 0xFF059669, 0xFF6EE7B7),
+    SUNSET_EMBER("sunset_ember", "Futuristic Reactor", 0xFFFB7185, 0xFFFBBF24),
+    MONOCHROME_ZEN("monochrome_zen", "Liquid Metal", 0xFFF8FAFC, 0xFF94A3B8),
+    HOLOGRAM_GRID("hologram_grid", "Holographic AI", 0xFF2DD4BF, 0xFF818CF8),
+    ROSE_QUARTZ("rose_quartz", "Premium Glass", 0xFFFB7185, 0xFFF9A8D4),
+    HYPER_NOVA("hyper_nova", "Rainbow Spectrum", 0xFFFF5F6D, 0xFFFFC371),
+    VELVET_RING("velvet_ring", "Infinity Ring", 0xFFA855F7, 0xFF22D3EE),
+    BLACK_HOLE_ORB("black_hole_orb", "Black Hole Orb", 0xFFF97316, 0xFF7C3AED),
+    DYNAMIC_AI_WAVE("dynamic_ai_wave", "Dynamic AI Wave", 0xFF00D9FF, 0xFF00FF9C),
     ;
 
     companion object {
@@ -307,6 +401,21 @@ data class SettingsSnapshot(
     val compactResponseMode: CompactResponseMode,
     val animationQuality: AnimationQuality,
     val backgroundWakeWordEnabled: Boolean,
+    val uiStylePreset: UiStylePreset,
+    val buttonAnimStyle: ButtonAnimStyle,
+    val customFontHex: String,
+    val fontScaleFactor: Float,
+    val glassStrength: Float,
+    val reducedMotion: Boolean,
+    val orbSizeScale: Float,
+    val orbAnimSpeed: Float,
+    val orbGlowIntensity: Float,
+    val orbParticleDensity: Float,
+    val orbCustomHex: String,
+    val devicePerformanceProfile: DevicePerformanceProfile,
+    val colorHarmonyEnabled: Boolean,
+    val colorHarmonyModeId: String,
+    val colorHarmonyBaseHex: String,
 )
 
 /** Plain preferences (no API secrets). Persists RIN AI configuration cleanly. */
@@ -509,6 +618,75 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("background_wake_word_enabled", false)
         set(value) = prefs.edit().putBoolean("background_wake_word_enabled", value).apply()
 
+    // --- Studio Customization (UI Style, Button Anim, Custom HEX, Glass, Orb Fine-Tuning) ---
+    var uiStylePreset: UiStylePreset
+        get() = UiStylePreset.fromId(prefs.getString("ui_style_preset", UiStylePreset.PREMIUM_GLASS.id))
+        set(value) = prefs.edit().putString("ui_style_preset", value.id).apply()
+
+    var buttonAnimStyle: ButtonAnimStyle
+        get() = ButtonAnimStyle.fromId(prefs.getString("button_anim_style", ButtonAnimStyle.SMOOTH_PRESS.id))
+        set(value) = prefs.edit().putString("button_anim_style", value.id).apply()
+
+    var customFontHex: String
+        get() = prefs.getString("custom_font_hex", "") ?: ""
+        set(value) = prefs.edit().putString("custom_font_hex", normalizeHexOrEmpty(value)).apply()
+
+    var fontScaleFactor: Float
+        get() = prefs.getFloat("font_scale_factor", 1.0f).coerceIn(0.88f, 1.20f)
+        set(value) = prefs.edit().putFloat("font_scale_factor", value.coerceIn(0.88f, 1.20f)).apply()
+
+    var glassStrength: Float
+        get() = prefs.getFloat("glass_strength", 0.78f).coerceIn(0f, 1f)
+        set(value) = prefs.edit().putFloat("glass_strength", value.coerceIn(0f, 1f)).apply()
+
+    var reducedMotion: Boolean
+        get() = prefs.getBoolean("reduced_motion", false)
+        set(value) = prefs.edit().putBoolean("reduced_motion", value).apply()
+
+    var orbSizeScale: Float
+        get() = prefs.getFloat("orb_size_scale", 1.0f).coerceIn(0.72f, 1.28f)
+        set(value) = prefs.edit().putFloat("orb_size_scale", value.coerceIn(0.72f, 1.28f)).apply()
+
+    var orbAnimSpeed: Float
+        get() = prefs.getFloat("orb_anim_speed", 1.0f).coerceIn(0.4f, 2.0f)
+        set(value) = prefs.edit().putFloat("orb_anim_speed", value.coerceIn(0.4f, 2.0f)).apply()
+
+    var orbGlowIntensity: Float
+        get() = prefs.getFloat("orb_glow_intensity", 1.0f).coerceIn(0f, 1.5f)
+        set(value) = prefs.edit().putFloat("orb_glow_intensity", value.coerceIn(0f, 1.5f)).apply()
+
+    var orbParticleDensity: Float
+        get() = prefs.getFloat("orb_particle_density", 1.0f).coerceIn(0.35f, 1.5f)
+        set(value) = prefs.edit().putFloat("orb_particle_density", value.coerceIn(0.35f, 1.5f)).apply()
+
+    var orbCustomHex: String
+        get() = prefs.getString("orb_custom_hex", "") ?: ""
+        set(value) = prefs.edit().putString("orb_custom_hex", normalizeHexOrEmpty(value)).apply()
+
+    // --- Device Performance Profile (Phase 18) & Auto Color Harmony (Phase 14) ---
+    var devicePerformanceProfile: DevicePerformanceProfile
+        get() = DevicePerformanceProfile.fromId(prefs.getString("device_performance_profile", DevicePerformanceProfile.AUTO.id))
+        set(value) {
+            prefs.edit().putString("device_performance_profile", value.id).apply()
+            if (value != DevicePerformanceProfile.AUTO) {
+                animationQuality = value.animQuality
+                lowEndPerformanceMode = value.lowEndSmooth
+                glassmorphismEnabled = value.allowGlass
+            }
+        }
+
+    var colorHarmonyEnabled: Boolean
+        get() = prefs.getBoolean("color_harmony_enabled", false)
+        set(value) = prefs.edit().putBoolean("color_harmony_enabled", value).apply()
+
+    var colorHarmonyModeId: String
+        get() = prefs.getString("color_harmony_mode_id", "auto") ?: "auto"
+        set(value) = prefs.edit().putString("color_harmony_mode_id", value.ifBlank { "auto" }).apply()
+
+    var colorHarmonyBaseHex: String
+        get() = prefs.getString("color_harmony_base_hex", "#8B5CF6")?.let { normalizeHexOrEmpty(it).ifEmpty { "#8B5CF6" } } ?: "#8B5CF6"
+        set(value) = prefs.edit().putString("color_harmony_base_hex", normalizeHexOrEmpty(value).ifEmpty { "#8B5CF6" }).apply()
+
     var themePreference: ThemePreference
         get() = ThemePreference.fromId(prefs.getString("theme_preference", ThemePreference.DARK.id))
         set(value) = prefs.edit().putString("theme_preference", value.id).apply()
@@ -629,6 +807,21 @@ class Settings(context: Context) {
         compactResponseMode = compactResponseMode,
         animationQuality = animationQuality,
         backgroundWakeWordEnabled = backgroundWakeWordEnabled,
+        uiStylePreset = uiStylePreset,
+        buttonAnimStyle = buttonAnimStyle,
+        customFontHex = customFontHex,
+        fontScaleFactor = fontScaleFactor,
+        glassStrength = glassStrength,
+        reducedMotion = reducedMotion,
+        orbSizeScale = orbSizeScale,
+        orbAnimSpeed = orbAnimSpeed,
+        orbGlowIntensity = orbGlowIntensity,
+        orbParticleDensity = orbParticleDensity,
+        orbCustomHex = orbCustomHex,
+        devicePerformanceProfile = devicePerformanceProfile,
+        colorHarmonyEnabled = colorHarmonyEnabled,
+        colorHarmonyModeId = colorHarmonyModeId,
+        colorHarmonyBaseHex = colorHarmonyBaseHex,
     )
 
     fun restore(snap: SettingsSnapshot) {
@@ -672,6 +865,101 @@ class Settings(context: Context) {
         compactResponseMode = snap.compactResponseMode
         animationQuality = snap.animationQuality
         backgroundWakeWordEnabled = snap.backgroundWakeWordEnabled
+        uiStylePreset = snap.uiStylePreset
+        buttonAnimStyle = snap.buttonAnimStyle
+        customFontHex = snap.customFontHex
+        fontScaleFactor = snap.fontScaleFactor
+        glassStrength = snap.glassStrength
+        reducedMotion = snap.reducedMotion
+        orbSizeScale = snap.orbSizeScale
+        orbAnimSpeed = snap.orbAnimSpeed
+        orbGlowIntensity = snap.orbGlowIntensity
+        orbParticleDensity = snap.orbParticleDensity
+        orbCustomHex = snap.orbCustomHex
+        devicePerformanceProfile = snap.devicePerformanceProfile
+        colorHarmonyEnabled = snap.colorHarmonyEnabled
+        colorHarmonyModeId = snap.colorHarmonyModeId
+        colorHarmonyBaseHex = snap.colorHarmonyBaseHex
+    }
+
+    /** Exports only visual customization presets as JSON (zero API keys or secrets). */
+    fun exportCustomizationPresetJson(): String = org.json.JSONObject()
+        .put("version", 1)
+        .put("app", Branding.APP_NAME)
+        .put("theme", appThemePreset.id)
+        .put("ui_layout", uiLayoutStyle.id)
+        .put("ui_style", uiStylePreset.id)
+        .put("button_anim", buttonAnimStyle.id)
+        .put("font_style", fontStyleOption.id)
+        .put("font_color", fontColorOption.id)
+        .put("custom_font_hex", customFontHex)
+        .put("font_scale", fontScaleFactor.toDouble())
+        .put("glass_enabled", glassmorphismEnabled)
+        .put("glass_strength", glassStrength.toDouble())
+        .put("anim_quality", animationQuality.id)
+        .put("reduced_motion", reducedMotion)
+        .put("orb_design", orbDesign.id)
+        .put("orb_size", orbSizeScale.toDouble())
+        .put("orb_speed", orbAnimSpeed.toDouble())
+        .put("orb_glow", orbGlowIntensity.toDouble())
+        .put("orb_density", orbParticleDensity.toDouble())
+        .put("orb_custom_hex", orbCustomHex)
+        .put("perf_profile", devicePerformanceProfile.id)
+        .put("harmony_enabled", colorHarmonyEnabled)
+        .put("harmony_mode", colorHarmonyModeId)
+        .put("harmony_base_hex", colorHarmonyBaseHex)
+        .toString(2)
+
+    /** Restores a visual customization preset exported via [exportCustomizationPresetJson]. */
+    fun importCustomizationPresetJson(raw: String): Boolean = runCatching {
+        val j = org.json.JSONObject(raw)
+        if (j.has("theme")) appThemePreset = AppThemePreset.fromId(j.optString("theme"))
+        if (j.has("ui_layout")) uiLayoutStyle = UiLayoutStyle.fromId(j.optString("ui_layout"))
+        if (j.has("ui_style")) uiStylePreset = UiStylePreset.fromId(j.optString("ui_style"))
+        if (j.has("button_anim")) buttonAnimStyle = ButtonAnimStyle.fromId(j.optString("button_anim"))
+        if (j.has("font_style")) fontStyleOption = FontStyleOption.fromId(j.optString("font_style"))
+        if (j.has("font_color")) fontColorOption = FontColorOption.fromId(j.optString("font_color"))
+        if (j.has("custom_font_hex")) customFontHex = j.optString("custom_font_hex")
+        if (j.has("font_scale")) fontScaleFactor = j.optDouble("font_scale", 1.0).toFloat()
+        if (j.has("glass_enabled")) glassmorphismEnabled = j.optBoolean("glass_enabled", true)
+        if (j.has("glass_strength")) glassStrength = j.optDouble("glass_strength", 0.78).toFloat()
+        if (j.has("anim_quality")) animationQuality = AnimationQuality.fromId(j.optString("anim_quality"))
+        if (j.has("reduced_motion")) reducedMotion = j.optBoolean("reduced_motion", false)
+        if (j.has("orb_design")) orbDesign = OrbDesign.fromId(j.optString("orb_design"))
+        if (j.has("orb_size")) orbSizeScale = j.optDouble("orb_size", 1.0).toFloat()
+        if (j.has("orb_speed")) orbAnimSpeed = j.optDouble("orb_speed", 1.0).toFloat()
+        if (j.has("orb_glow")) orbGlowIntensity = j.optDouble("orb_glow", 1.0).toFloat()
+        if (j.has("orb_density")) orbParticleDensity = j.optDouble("orb_density", 1.0).toFloat()
+        if (j.has("orb_custom_hex")) orbCustomHex = j.optString("orb_custom_hex")
+        if (j.has("perf_profile")) devicePerformanceProfile = DevicePerformanceProfile.fromId(j.optString("perf_profile"))
+        if (j.has("harmony_enabled")) colorHarmonyEnabled = j.optBoolean("harmony_enabled", false)
+        if (j.has("harmony_mode")) colorHarmonyModeId = j.optString("harmony_mode", "auto")
+        if (j.has("harmony_base_hex")) colorHarmonyBaseHex = j.optString("harmony_base_hex", "#8B5CF6")
+        true
+    }.getOrDefault(false)
+
+    fun resetStudioToDefault() {
+        appThemePreset = AppThemePreset.COSMIC_CRIMSON
+        uiLayoutStyle = UiLayoutStyle.COSMIC_STUDIO
+        uiStylePreset = UiStylePreset.PREMIUM_GLASS
+        buttonAnimStyle = ButtonAnimStyle.SMOOTH_PRESS
+        fontStyleOption = FontStyleOption.CASUAL_ROUNDED
+        fontColorOption = FontColorOption.AUTO_CONTRAST
+        customFontHex = ""
+        fontScaleFactor = 1.0f
+        glassmorphismEnabled = true
+        glassStrength = 0.78f
+        animationQuality = AnimationQuality.HIGH
+        reducedMotion = false
+        orbDesign = OrbDesign.COSMIC_SPHERE
+        orbSizeScale = 1.0f
+        orbAnimSpeed = 1.0f
+        orbGlowIntensity = 1.0f
+        orbParticleDensity = 1.0f
+        orbCustomHex = ""
+        colorHarmonyEnabled = false
+        colorHarmonyModeId = "auto"
+        colorHarmonyBaseHex = "#8B5CF6"
     }
 
     /**
@@ -714,5 +1002,22 @@ class Settings(context: Context) {
         const val SIGN_SMALL = "small"
         const val SIGN_BIG = "big"
         const val SIGN_OFF = "off"
+
+        /** Normalizes a `#RRGGBB` or `RRGGBB` string; returns empty string if blank or invalid. */
+        fun normalizeHexOrEmpty(raw: String): String {
+            val cleaned = raw.trim().removePrefix("#").uppercase()
+            return if (cleaned.length == 6 && cleaned.all { it in '0'..'9' || it in 'A'..'F' }) {
+                "#$cleaned"
+            } else {
+                ""
+            }
+        }
+
+        /** Parses a `#RRGGBB` string into ARGB Long (`0xFFRRGGBB`), or null if invalid. */
+        fun parseHexColor(raw: String): Long? {
+            val normalized = normalizeHexOrEmpty(raw)
+            if (normalized.isEmpty()) return null
+            return runCatching { 0xFF000000L or normalized.removePrefix("#").toLong(16) }.getOrNull()
+        }
     }
 }

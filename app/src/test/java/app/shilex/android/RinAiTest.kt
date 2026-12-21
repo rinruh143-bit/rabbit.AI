@@ -15,13 +15,17 @@ import app.shilex.android.control.ActionGate
 import app.shilex.android.control.ControlRules
 import app.shilex.android.data.AnimationQuality
 import app.shilex.android.data.AppThemePreset
+import app.shilex.android.data.ButtonAnimStyle
 import app.shilex.android.data.CompactResponseMode
 import app.shilex.android.data.ConversationStyle
+import app.shilex.android.data.DeviceCapabilityDetector
+import app.shilex.android.data.DevicePerformanceProfile
 import app.shilex.android.data.FontColorOption
 import app.shilex.android.data.FontStyleOption
 import app.shilex.android.data.OrbDesign
 import app.shilex.android.data.Settings
 import app.shilex.android.data.UiLayoutStyle
+import app.shilex.android.data.UiStylePreset
 import app.shilex.android.live.LiveEvent
 import app.shilex.android.live.LiveProtocol
 import app.shilex.android.local.LocalCommand
@@ -29,8 +33,11 @@ import app.shilex.android.local.LocalRouter
 import app.shilex.android.memory.UserMemoryExtractor
 import app.shilex.android.task.Capabilities
 import app.shilex.android.tools.AppMatch
+import app.shilex.android.tools.DeviceTools
 import app.shilex.android.tools.InstalledApp
 import app.shilex.android.tools.SystemAgentTools
+import app.shilex.android.ui.ColorHarmonyEngine
+import app.shilex.android.ui.ColorHarmonyMode
 import app.shilex.android.ui.FibonacciSphere
 import app.shilex.android.ui.resolveContrastFontColor
 import app.shilex.android.wake.WakePhrase
@@ -117,6 +124,8 @@ class RinAiTest {
         assertEquals(LocalCommand.OpenApp("chrome"), LocalRouter.match("RIN, open Chrome."))
         assertEquals(LocalCommand.WebSearch("dhaka weather"), LocalRouter.match("RIN, search for dhaka weather"))
         assertEquals(LocalCommand.OpenApp("YouTube"), LocalRouter.match("ইউটিউব খোলো"))
+        assertEquals(LocalCommand.OpenApp("TikTok"), LocalRouter.match("টিকটক খোলো"))
+        assertEquals(LocalCommand.OpenApp("Telegram"), LocalRouter.match("টেলিগ্রাম খোলো"))
         assertEquals(LocalCommand.OpenDeveloperProfile, LocalRouter.match("Rabbit, developer ID kholo."))
         assertEquals(LocalCommand.OpenDeveloperProfile, LocalRouter.match("Rabbit, Mahmud-er TikTok kholo."))
         assertTrue(LocalRouter.match("Rabbit, tomar developer ke?") is LocalCommand.AskIdentity)
@@ -139,21 +148,54 @@ class RinAiTest {
 
     @Test
     fun themePresetsOrbDesignsLayoutsFontsAndStylesAreCompleteAndUnique() {
-        assertEquals(22, AppThemePreset.entries.size)
-        assertEquals(23, OrbDesign.entries.size)
-        assertEquals(3, UiLayoutStyle.entries.size)
+        assertEquals(25, AppThemePreset.entries.size)
+        assertEquals(25, OrbDesign.entries.size)
+        assertEquals(12, UiStylePreset.entries.size)
+        assertEquals(4, ButtonAnimStyle.entries.size)
+        assertEquals(20, UiLayoutStyle.entries.size)
         assertEquals(4, FontStyleOption.entries.size)
         assertEquals(9, FontColorOption.entries.size)
         assertEquals(4, ConversationStyle.entries.size)
         assertEquals(4, CompactResponseMode.entries.size)
         assertEquals(4, AnimationQuality.entries.size)
+        assertEquals(12, ColorHarmonyMode.entries.size)
+        assertEquals(4, DevicePerformanceProfile.entries.size)
         assertEquals("Kore", Settings.DEFAULT_FEMALE_GEMINI_VOICE)
 
-        assertEquals(22, AppThemePreset.entries.map { it.id }.toSet().size)
-        assertEquals(23, OrbDesign.entries.map { it.id }.toSet().size)
-        assertEquals(3, UiLayoutStyle.entries.map { it.id }.toSet().size)
+        assertEquals(25, AppThemePreset.entries.map { it.id }.toSet().size)
+        assertEquals(25, OrbDesign.entries.map { it.id }.toSet().size)
+        assertEquals(12, UiStylePreset.entries.map { it.id }.toSet().size)
+        assertEquals(4, ButtonAnimStyle.entries.map { it.id }.toSet().size)
+        assertEquals(20, UiLayoutStyle.entries.map { it.id }.toSet().size)
+        assertEquals(12, ColorHarmonyMode.entries.map { it.id }.toSet().size)
+        assertEquals(4, DevicePerformanceProfile.entries.map { it.id }.toSet().size)
         assertEquals(4, FontStyleOption.entries.map { it.id }.toSet().size)
         assertEquals(9, FontColorOption.entries.map { it.id }.toSet().size)
+
+        // Color Harmony engine enforces readable contrast for light and dark outputs
+        val lightHarmony = ColorHarmonyEngine.generate(0xFF00D9FFL, ColorHarmonyMode.BALANCED_LIGHT, preferDark = true)
+        assertFalse(lightHarmony.isDark)
+        assertTrue(Color(lightHarmony.bgTopHex).luminance() > 0.7f)
+        assertTrue(Color(lightHarmony.onTextHex).luminance() < 0.2f)
+
+        val darkHarmony = ColorHarmonyEngine.generate(0xFF8B5CF6L, ColorHarmonyMode.BALANCED_DARK, preferDark = false)
+        assertTrue(darkHarmony.isDark)
+        assertTrue(Color(darkHarmony.bgTopHex).luminance() < 0.2f)
+        assertTrue(Color(darkHarmony.onTextHex).luminance() > 0.7f)
+
+        val compHarmony = ColorHarmonyEngine.generate(0xFFFF2E63L, ColorHarmonyMode.COMPLEMENTARY, preferDark = true)
+        assertTrue(compHarmony.primaryHex != compHarmony.secondaryHex)
+
+        // Hardware capability profile recommender
+        assertEquals(DevicePerformanceProfile.LOW_END, DeviceCapabilityDetector.recommend(3072L, 4, isLowRamDevice = false, powerSaveMode = false))
+        assertEquals(DevicePerformanceProfile.LOW_END, DeviceCapabilityDetector.recommend(8192L, 8, isLowRamDevice = false, powerSaveMode = true))
+        assertEquals(DevicePerformanceProfile.MEDIUM_END, DeviceCapabilityDetector.recommend(5800L, 8, isLowRamDevice = false, powerSaveMode = false))
+        assertEquals(DevicePerformanceProfile.HIGH_END, DeviceCapabilityDetector.recommend(8192L, 8, isLowRamDevice = false, powerSaveMode = false))
+
+        // Device tools expose both direct control and safe Android settings navigation
+        val deviceToolNames = DeviceTools.all().map { it.name }
+        assertTrue("device_control" in deviceToolNames)
+        assertTrue("device_settings" in deviceToolNames)
 
         // Pure monochrome palettes verified
         assertEquals(0xFF000000L, AppThemePreset.MONOCHROME_BLACK.bgTopHex)
@@ -161,10 +203,17 @@ class RinAiTest {
         assertEquals(0xFFFFFFFFL, AppThemePreset.MONOCHROME_WHITE.bgTopHex)
         assertEquals(0xFF000000L, AppThemePreset.MONOCHROME_WHITE.primaryHex)
 
+        // HEX normalization and parsing verified
+        assertEquals("#00D9FF", Settings.normalizeHexOrEmpty("#00d9ff"))
+        assertEquals("", Settings.normalizeHexOrEmpty("bad"))
+        assertEquals(0xFF00D9FFL, Settings.parseHexColor("#00D9FF"))
+
         // High-contrast protection prevents invisible black-on-black or white-on-white fonts
         assertTrue(resolveContrastFontColor(FontColorOption.INK_BLACK, isDarkBg = true).luminance() > 0.5f)
         assertTrue(resolveContrastFontColor(FontColorOption.PURE_WHITE, isDarkBg = false).luminance() < 0.2f)
         assertEquals(Color(0xFFA5F3FCL), resolveContrastFontColor(FontColorOption.CYAN_ICE, isDarkBg = true))
+        assertEquals(Color(0xFF00D9FFL), resolveContrastFontColor(FontColorOption.AUTO_CONTRAST, isDarkBg = true, customHex = "#00D9FF"))
+        assertTrue(resolveContrastFontColor(FontColorOption.AUTO_CONTRAST, isDarkBg = true, customHex = "#050505").luminance() > 0.5f)
     }
 
     @Test
@@ -187,11 +236,15 @@ class RinAiTest {
         assertTrue(WakePhrase.matchesWake("ok rin open settings"))
         assertTrue(WakePhrase.matchesWake("Rin"))
         assertTrue(WakePhrase.matchesWake("হ্যালো রিন"))
+        assertTrue(WakePhrase.matchesWake("হ্যালো র‍্যাবিট"))
+        assertTrue(WakePhrase.matchesWake("র‍্যাবিট শুনো"))
         assertFalse(WakePhrase.matchesWake("what is the weather today"))
 
         assertTrue(WakePhrase.matchesStop("Rin stop"))
         assertTrue(WakePhrase.matchesStop("Rin bondho"))
         assertTrue(WakePhrase.matchesStop("রিন বন্ধ"))
+        assertTrue(WakePhrase.matchesStop("Rabbit bondho"))
+        assertTrue(WakePhrase.matchesStop("র‍্যাবিট বন্ধ"))
         assertTrue(WakePhrase.matchesStop("rin turn off please"))
         assertTrue(WakePhrase.matchesStop("stop listening"))
         assertFalse(WakePhrase.matchesStop("Hey Rin tell me a story"))

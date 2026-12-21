@@ -73,7 +73,7 @@ object LocalRouter {
 
     private fun bengaliLocalMatch(raw: String): LocalCommand? {
         val cleaned = raw.trim()
-            .replace(Regex("^(র‍্যাবিট এআই|র‍্যাবিট|র‌্যাবিট|হেই র‍্যাবিট|রিন|রিন এআই|হেই রিন|হ্যালো রিন)[,\\s]*"), "")
+            .replace(Regex("^(হ্যালো র‍্যাবিট|হ্যালো র‌্যাবিট|হেই র‍্যাবিট|হেই র‌্যাবিট|র‍্যাবিট এআই|র‍্যাবিট|র‌্যাবিট|রিন|রিন এআই|হেই রিন|হ্যালো রিন)[,\\s]*"), "")
             .trim()
         if (cleaned.isEmpty()) return null
         val bnOpenTail = Regex("^(.+?)\\s*(?:খোলো|খুলো|চালু করো|ওপেন করো)$").matchEntire(cleaned)?.groupValues?.get(1)?.trim()
@@ -271,5 +271,9 @@ object LocalRouter {
         "জিমেইল" to "Gmail",
         "ম্যাপ" to "Maps",
         "গুগল ম্যাপস" to "Maps",
+        "টিকটক" to "TikTok",
+        "টেলিগ্রাম" to "Telegram",
+        "মেসেঞ্জার" to "Messenger",
+        "এসএমএস" to "Messages",
     )
 }
